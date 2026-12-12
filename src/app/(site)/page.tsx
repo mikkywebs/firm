@@ -1,0 +1,232 @@
+import Link from "next/link";
+import Image from "next/image";
+import Logo from "@/components/Logo";
+import { org, featuredBook } from "@/lib/content";
+import { getPublishedLeadership } from "@/lib/leadership-data";
+
+function initials(name: string) {
+  return name
+    .split(" ")
+    .filter((w) => /^[A-Z]/.test(w))
+    .slice(-2)
+    .map((w) => w[0])
+    .join("");
+}
+
+export default async function Home() {
+  const members = await getPublishedLeadership();
+  const president = members.find((m) => m.slug === "onwubiko-agozino") ?? members[0];
+
+  return (
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-plum-deep text-ivory">
+        <div className="pointer-events-none absolute inset-0 opacity-[0.07]">
+          <Logo markOnly className="absolute -right-20 -top-20 h-[32rem] w-[32rem]" dark />
+        </div>
+        <div className="relative mx-auto max-w-5xl px-4 py-24 text-center sm:px-6 sm:py-32">
+          <Logo markOnly className="mx-auto h-20 w-20 animate-fade-up" />
+          <h1 className="font-display animate-fade-up mt-8 text-balance text-3xl font-semibold leading-tight text-ivory sm:text-5xl">
+            {org.homeHeadline}
+          </h1>
+          <div className="gold-rule animate-fade-up mx-auto mt-8 w-40" />
+          <p
+            className="animate-fade-up mx-auto mt-6 max-w-2xl text-sm uppercase tracking-[0.25em] text-gold-light"
+            style={{ animationDelay: "0.1s" }}
+          >
+            {org.tagline}
+          </p>
+          <div className="animate-fade-up mt-10 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/about"
+              className="rounded-sm bg-gold px-6 py-3 text-sm font-medium tracking-wide text-plum-deep transition hover:bg-gold-light"
+            >
+              About FIRM
+            </Link>
+            <Link
+              href="/research"
+              className="rounded-sm border border-gold px-6 py-3 text-sm font-medium tracking-wide text-gold-light transition hover:bg-plum"
+            >
+              Research & Publications
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Mission */}
+      <section className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6">
+        <h2 className="font-display text-sm uppercase tracking-[0.25em] text-burgundy">
+          Our Mission
+        </h2>
+        <p className="font-display mt-5 text-balance text-xl leading-relaxed text-ink sm:text-2xl">
+          {org.description}
+        </p>
+      </section>
+
+      {/* President's introduction */}
+      {president && (
+        <section className="bg-ivory-deep">
+          <div className="mx-auto grid max-w-5xl gap-10 px-4 py-20 sm:grid-cols-3 sm:px-6 sm:items-center">
+            <div className="sm:col-span-1">
+              <div className="aspect-square w-full max-w-[220px] overflow-hidden rounded-full border-2 border-gold/60 bg-plum/10 mx-auto flex items-center justify-center">
+                {president.photo_url ? (
+                  <Image
+                    src={president.photo_url}
+                    alt={president.name}
+                    width={220}
+                    height={220}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <span className="font-display text-5xl text-plum/30">
+                    {initials(president.name)}
+                  </span>
+                )}
+              </div>
+              {!president.photo_url && (
+                <p className="mt-3 text-center text-xs text-ink/50">
+                  Photograph to be added by the administrator
+                </p>
+              )}
+            </div>
+            <div className="sm:col-span-2">
+              <h2 className="font-display text-sm uppercase tracking-[0.25em] text-burgundy">
+                A Word from the President
+              </h2>
+              <p className="font-display mt-4 text-2xl text-ink">{president.name}</p>
+              <p className="mt-1 text-sm uppercase tracking-wide text-burgundy">
+                {president.position}, FIRM
+              </p>
+              {president.bio && (
+                <p className="mt-5 leading-relaxed text-ink/80">
+                  {president.bio.slice(0, 260)}…
+                </p>
+              )}
+              <Link
+                href={`/leadership/${president.slug}`}
+                className="mt-4 inline-block text-sm font-medium text-burgundy underline underline-offset-4 hover:text-plum"
+              >
+                Read full biography
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Leadership highlights */}
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <div className="flex items-end justify-between">
+          <h2 className="font-display text-2xl text-ink">Leadership Highlights</h2>
+          <Link href="/leadership" className="text-sm text-burgundy hover:text-plum">
+            View all →
+          </Link>
+        </div>
+        <div className="gold-rule mt-4" />
+        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {members.slice(0, 4).map((member) => (
+            <Link
+              key={member.slug}
+              href={`/leadership/${member.slug}`}
+              className="group block"
+            >
+              <div className="aspect-square w-full overflow-hidden rounded-sm border border-gold/30 bg-ivory-deep flex items-center justify-center transition group-hover:border-gold">
+                {member.photo_url ? (
+                  <Image
+                    src={member.photo_url}
+                    alt={member.name}
+                    width={300}
+                    height={300}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <span className="font-display text-3xl text-plum/30">
+                    {initials(member.name)}
+                  </span>
+                )}
+              </div>
+              <p className="font-display mt-3 text-sm text-ink">{member.name}</p>
+              <p className="text-xs text-burgundy">{member.position}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* News & Publications */}
+      <section className="bg-ivory-deep">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <div className="grid gap-12 sm:grid-cols-2">
+            <div>
+              <h2 className="font-display text-2xl text-ink">Latest News & Publications</h2>
+              <div className="gold-rule mt-4" />
+              <p className="mt-6 text-sm text-ink/60">
+                News and blog updates will appear here once the administrator
+                publishes the first article.
+              </p>
+            </div>
+            <div className="rounded-sm border border-gold/30 bg-plum-deep p-8 text-ivory">
+              <h3 className="font-display text-sm uppercase tracking-[0.2em] text-gold-light">
+                Featured Book
+              </h3>
+              <p className="font-display mt-4 text-xl leading-snug">
+                {featuredBook.title}
+              </p>
+              <p className="mt-2 text-sm text-ivory-deep/80">
+                {featuredBook.author}, {featuredBook.year}
+              </p>
+              <Link
+                href="/research"
+                className="mt-5 inline-block text-sm font-medium text-gold-light underline underline-offset-4 hover:text-gold"
+              >
+                View research & publications
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Upcoming events */}
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <h2 className="font-display text-2xl text-ink">Upcoming Events</h2>
+        <div className="gold-rule mt-4" />
+        <p className="mt-6 text-sm text-ink/60">
+          Conferences, seminars and lectures will be listed here once
+          scheduled.{" "}
+          <Link href="/events" className="text-burgundy hover:text-plum">
+            View the events page →
+          </Link>
+        </p>
+      </section>
+
+      {/* Gallery highlights */}
+      <section className="bg-ivory-deep">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <h2 className="font-display text-2xl text-ink">Gallery</h2>
+          <div className="gold-rule mt-4" />
+          <p className="mt-6 text-sm text-ink/60">
+            Photographs from FIRM activities will appear here once the
+            administrator uploads them.{" "}
+            <Link href="/gallery" className="text-burgundy hover:text-plum">
+              View the gallery →
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6">
+        <h2 className="font-display text-2xl text-ink">Get in Touch</h2>
+        <div className="gold-rule mx-auto mt-4 w-40" />
+        <p className="mt-6 text-ink/70">
+          For institutional enquiries, research collaboration or media
+          requests, reach out to FIRM.
+        </p>
+        <Link
+          href="/contact"
+          className="mt-6 inline-block rounded-sm bg-burgundy px-6 py-3 text-sm font-medium tracking-wide text-ivory transition hover:bg-burgundy-deep"
+        >
+          Contact FIRM
+        </Link>
+      </section>
+    </>
+  );
+}

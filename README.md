@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FIRM — Fair Indigenous Reparations Mandate
 
-## Getting Started
+Institutional website and admin-managed content platform for FIRM, built with
+Next.js (App Router), Tailwind CSS v4, and Supabase (database, auth, storage).
 
-First, run the development server:
+## Status (phase 1)
+
+**Public site** — fully built and themed: Home, About, Leadership directory +
+individual profiles, Research & Publications, News & Blog, Events, Gallery,
+Contact. Pages read from Supabase when it's connected, and fall back to the
+supplied content otherwise, so the site is never empty.
+
+**Admin dashboard** (`/admin`) — Supabase-auth login, protected layout, and a
+fully working example (Leadership: add/edit/delete, photo upload, publish
+toggle). News, Publications, Events, Gallery and the About/Homepage text
+editor are stubbed in the nav and will be built next, following the same
+pattern as Leadership.
+
+**Database** — full schema with Row Level Security in
+`supabase/migrations/0001_init.sql`, plus a seed of the supplied leadership
+bios and the featured book in `0002_seed_leadership.sql`.
+
+## Connecting Supabase
+
+1. Create a Supabase project (see the chat for the account/organization
+   decision).
+2. Run the two files in `supabase/migrations/` against it, in order (via the
+   SQL Editor in the Supabase dashboard, or the Supabase CLI).
+3. Create your own admin login: Supabase dashboard → Authentication → Users
+   → Add user (email + password). There is no public sign-up by design.
+4. Copy `.env.example` to `.env.local` and fill in the two values from
+   Supabase → Project Settings → API.
+5. Add the same two values as Environment Variables in the Vercel project
+   settings before deploying.
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploying
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Import this repository into Vercel, add the two Supabase environment
+variables, and deploy. The existing domain can be connected afterwards in
+Vercel's Domains settings.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Content & facts policy
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Leadership biographies, corporate/registration details and other
+organizational facts in this codebase and its seed data are exactly what was
+supplied for the build. Nothing has been invented. Members without a
+supplied biography show name and position only, with "coming soon," until
+added through `/admin/leadership`.
