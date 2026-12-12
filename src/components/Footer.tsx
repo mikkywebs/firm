@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import { org, corporateInfo, siteNav } from "@/lib/content";
+import { org, corporateInfo, type NavItem } from "@/lib/content";
 
-export default function Footer() {
+export default function Footer({ nav }: { nav: NavItem[] }) {
   return (
     <footer className="border-t border-gold/30 bg-plum-deep text-ivory-deep">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
@@ -25,7 +25,7 @@ export default function Footer() {
               Explore
             </h3>
             <ul className="mt-4 space-y-2 text-sm">
-              {siteNav.slice(1).map((item) => (
+              {nav.filter((item) => item.href !== "/").map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="hover:text-gold-light">
                     {item.label}

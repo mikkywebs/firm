@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
-import { siteNav } from "@/lib/content";
+import type { NavItem } from "@/lib/content";
 
-export default function Header() {
+export default function Header({ nav }: { nav: NavItem[] }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -20,7 +20,7 @@ export default function Header() {
         </Link>
 
         <nav className="hidden lg:flex lg:items-center lg:gap-7">
-          {siteNav.map((item) => (
+          {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -42,7 +42,7 @@ export default function Header() {
 
       {open && (
         <nav className="flex flex-col gap-1 border-t border-gold/20 bg-plum-deep px-4 pb-4 lg:hidden">
-          {siteNav.map((item) => (
+          {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}

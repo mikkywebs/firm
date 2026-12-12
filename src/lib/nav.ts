@@ -1,0 +1,18 @@
+import { allNav, type NavItem } from "@/lib/content";
+import { getSectionVisibility } from "@/lib/section-visibility";
+
+/**
+ * The nav items to actually show: drops "News & Blog", "Events" and
+ * "Gallery" until the admin has published at least one item in each,
+ * so the public site never points at an empty page.
+ */
+export async function getNav(): Promise<NavItem[]> {
+  const visibility = await getSectionVisibility();
+
+  return allNav.filter((item) => {
+    if (item.href === "/news") return visibility.hasNews;
+    if (item.href === "/events") return visibility.hasEvents;
+    if (item.href === "/gallery") return visibility.hasGallery;
+    return true;
+  });
+}

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Logo from "@/components/Logo";
 import { org, featuredBook } from "@/lib/content";
 import { getPublishedLeadership } from "@/lib/leadership-data";
+import { getSectionVisibility } from "@/lib/section-visibility";
 
 function initials(name: string) {
   return name
@@ -16,6 +17,7 @@ function initials(name: string) {
 export default async function Home() {
   const members = await getPublishedLeadership();
   const president = members.find((m) => m.slug === "onwubiko-agozino") ?? members[0];
+  const { hasNews, hasEvents, hasGallery } = await getSectionVisibility();
 
   return (
     <>
@@ -151,18 +153,23 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* News & Publications */}
+      {/* News & Publications — the News column only appears once an
+          article is published; the Featured Book always shows since
+          that's real, supplied content. */}
       <section className="bg-ivory-deep">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <div className="grid gap-12 sm:grid-cols-2">
-            <div>
-              <h2 className="font-display text-2xl text-ink">Latest News & Publications</h2>
-              <div className="gold-rule mt-4" />
-              <p className="mt-6 text-sm text-ink/60">
-                News and blog updates will appear here once the administrator
-                publishes the first article.
-              </p>
-            </div>
+          <div className={hasNews ? "grid gap-12 sm:grid-cols-2" : "mx-auto max-w-md"}>
+            {hasNews && (
+              <div>
+                <h2 className="font-display text-2xl text-ink">Latest News & Publications</h2>
+                <div className="gold-rule mt-4" />
+                <p className="mt-6 text-sm text-ink/60">
+                  <Link href="/news" className="text-burgundy hover:text-plum">
+                    Read the latest from FIRM →
+                  </Link>
+                </p>
+              </div>
+            )}
             <div className="rounded-sm border border-gold/30 bg-plum-deep p-8 text-ivory">
               <h3 className="font-display text-sm uppercase tracking-[0.2em] text-gold-light">
                 Featured Book
@@ -184,33 +191,33 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Upcoming events */}
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <h2 className="font-display text-2xl text-ink">Upcoming Events</h2>
-        <div className="gold-rule mt-4" />
-        <p className="mt-6 text-sm text-ink/60">
-          Conferences, seminars and lectures will be listed here once
-          scheduled.{" "}
-          <Link href="/events" className="text-burgundy hover:text-plum">
-            View the events page →
-          </Link>
-        </p>
-      </section>
-
-      {/* Gallery highlights */}
-      <section className="bg-ivory-deep">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="font-display text-2xl text-ink">Gallery</h2>
-          <div className="gold-rule mt-4" />
-          <p className="mt-6 text-sm text-ink/60">
-            Photographs from FIRM activities will appear here once the
-            administrator uploads them.{" "}
-            <Link href="/gallery" className="text-burgundy hover:text-plum">
-              View the gallery →
+      {/* Upcoming events — hidden until at least one is published */}
+      {hasEvents && (
+        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <div className="flex items-end justify-between">
+            <h2 className="font-display text-2xl text-ink">Upcoming Events</h2>
+            <Link href="/events" className="text-sm text-burgundy hover:text-plum">
+              View all →
             </Link>
-          </p>
-        </div>
-      </section>
+          </div>
+          <div className="gold-rule mt-4" />
+        </section>
+      )}
+
+      {/* Gallery highlights — hidden until at least one album is published */}
+      {hasGallery && (
+        <section className="bg-ivory-deep">
+          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+            <div className="flex items-end justify-between">
+              <h2 className="font-display text-2xl text-ink">Gallery</h2>
+              <Link href="/gallery" className="text-sm text-burgundy hover:text-plum">
+                View all →
+              </Link>
+            </div>
+            <div className="gold-rule mt-4" />
+          </div>
+        </section>
+      )}
 
       {/* Contact */}
       <section className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6">
