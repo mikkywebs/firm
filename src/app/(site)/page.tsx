@@ -118,46 +118,48 @@ export default async function Home() {
         </section>
       )}
 
-      {/* Leadership highlights */}
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <Reveal>
-          <div className="flex items-end justify-between">
-            <h2 className="font-display text-2xl text-ink">Leadership Highlights</h2>
-            <Link href="/leadership" className="text-sm text-burgundy hover:text-plum">
-              View all →
-            </Link>
+      {/* Leadership highlights — hidden entirely until at least one member has a photo */}
+      {members.length > 0 && (
+        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <Reveal>
+            <div className="flex items-end justify-between">
+              <h2 className="font-display text-2xl text-ink">Leadership Highlights</h2>
+              <Link href="/leadership" className="text-sm text-burgundy hover:text-plum">
+                View all →
+              </Link>
+            </div>
+            <div className="gold-rule mt-4" />
+          </Reveal>
+          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {members.slice(0, 4).map((member, i) => (
+              <Reveal key={member.slug} delay={i * 0.08}>
+              <Link
+                href={`/leadership/${member.slug}`}
+                className="group block"
+              >
+                <div className="aspect-square w-full overflow-hidden rounded-sm border border-gold/30 bg-ivory-deep flex items-center justify-center transition group-hover:border-gold">
+                  {member.photo_url ? (
+                    <Image
+                      src={member.photo_url}
+                      alt={member.name}
+                      width={300}
+                      height={300}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <span className="font-display text-3xl text-plum/30">
+                      {initials(member.name)}
+                    </span>
+                  )}
+                </div>
+                <p className="font-display mt-3 text-sm text-ink">{member.name}</p>
+                <p className="text-xs text-burgundy">{member.position}</p>
+              </Link>
+              </Reveal>
+            ))}
           </div>
-          <div className="gold-rule mt-4" />
-        </Reveal>
-        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {members.slice(0, 4).map((member, i) => (
-            <Reveal key={member.slug} delay={i * 0.08}>
-            <Link
-              href={`/leadership/${member.slug}`}
-              className="group block"
-            >
-              <div className="aspect-square w-full overflow-hidden rounded-sm border border-gold/30 bg-ivory-deep flex items-center justify-center transition group-hover:border-gold">
-                {member.photo_url ? (
-                  <Image
-                    src={member.photo_url}
-                    alt={member.name}
-                    width={300}
-                    height={300}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <span className="font-display text-3xl text-plum/30">
-                    {initials(member.name)}
-                  </span>
-                )}
-              </div>
-              <p className="font-display mt-3 text-sm text-ink">{member.name}</p>
-              <p className="text-xs text-burgundy">{member.position}</p>
-            </Link>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* News & Publications — the News column only appears once an
           article is published; the Featured Book always shows since

@@ -32,6 +32,11 @@ export default async function LeadershipPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        {members.length === 0 && (
+          <p className="text-center text-sm text-ink/60">
+            Member profiles will appear here as photographs are added.
+          </p>
+        )}
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {members.map((member, i) => (
             <Reveal key={member.slug} delay={Math.min((i % 6) * 0.06, 0.3)}>

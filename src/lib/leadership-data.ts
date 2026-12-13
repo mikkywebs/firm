@@ -13,13 +13,7 @@ function fromFallback(m: LeadershipMember): Member {
   return { slug: m.slug, name: m.name, position: m.position, bio: m.bio ?? null, photo_url: null };
 }
 
-/**
- * Leadership members for the public site. Reads from Supabase once a
- * project is connected and the migrations/seed have run; until then (or if
- * the query fails), falls back to the content supplied for the initial
- * build so the site is never empty.
- */
-export async function getPublishedLeadership(): Promise<Member[]> {
+async function fetchLeadership(): Promise<Member[]> {
   try {
     const supabase = await createClient();
     const { data, error } = await supabase
@@ -32,6 +26,22 @@ export async function getPublishedLeadership(): Promise<Member[]> {
   } catch {
     return fallbackLeadership.map(fromFallback);
   }
+}
+
+/**
+ * Leadership members for the public site. Reads from Supabase once a
+ * project is connected and the migrations/seed have run; until then (or if
+ * the query fails), falls back to the content supplied for the initial
+ * build so the site is never empty.
+ *
+ * A member with no uploaded photograph is left out of this list entirely —
+ * no initials placeholder shown publicly — until the admin adds one
+ * through /admin/leadership. Same "hidden until ready" pattern used for
+ * News/Events/Gallery elsewhere on the site.
+ */
+export async function getPublishedLeadership(): Promise<Member[]> {
+  const members = await fetchLeadership();
+  return members.filter((m) => !!m.photo_url);
 }
 
 export async function getLeadershipBySlug(slug: string): Promise<Member | null> {
