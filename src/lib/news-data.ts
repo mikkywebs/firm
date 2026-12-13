@@ -10,12 +10,17 @@ export type ArticleSummary = {
   featured_image_url: string | null;
   category: string | null;
   content: string;
+  seo_title: string | null;
+  seo_description: string | null;
+  tags: string | null;
+  focus_keyword: string | null;
+  secondary_keywords: string | null;
 };
 
 export type Article = ArticleSummary;
 
 const FIELDS =
-  "id, slug, title, excerpt, content, author, category, featured_image_url, published_at";
+  "id, slug, title, excerpt, content, author, category, featured_image_url, published_at, seo_title, seo_description, tags, focus_keyword, secondary_keywords";
 
 export async function getPublishedArticles(): Promise<ArticleSummary[]> {
   try {

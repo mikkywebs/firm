@@ -16,9 +16,24 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
+  if (!article) return { title: org.shortName };
+
+  const title = article.seo_title || article.title;
+  const description = article.seo_description || article.excerpt || undefined;
+  const keywords = [article.focus_keyword, article.secondary_keywords]
+    .filter(Boolean)
+    .join(", ");
+
   return {
-    title: article ? `${article.title} — ${org.shortName}` : org.shortName,
-    description: article?.excerpt ?? undefined,
+    title: `${title} — ${org.shortName}`,
+    description,
+    keywords: keywords || undefined,
+    openGraph: {
+      title,
+      description,
+      type: "article",
+      images: article.featured_image_url ? [article.featured_image_url] : undefined,
+    },
   };
 }
 
@@ -34,6 +49,10 @@ export default async function ArticlePage({
   const related = await getRelatedArticles(article.id, article.category);
   const minutes = readingTime(article.content);
   const paragraphs = article.content.split(/\n{2,}/).filter((p) => p.trim());
+  const tags = (article.tags ?? "")
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean);
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
@@ -96,6 +115,19 @@ export default async function ArticlePage({
           </p>
         ))}
       </Reveal>
+
+      {tags.length > 0 && (
+        <div className="mt-10 flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full border border-gold/40 bg-ivory-deep px-3 py-1 text-xs text-ink/60"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
 
       <div className="mt-10 flex items-center justify-between border-t border-gold/20 pt-6">
         <span className="text-sm text-ink/60">Share this article</span>

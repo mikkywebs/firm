@@ -18,9 +18,24 @@ type Article = {
   featured_image_url: string | null;
   published: boolean;
   published_at: string | null;
+  seo_title: string | null;
+  seo_description: string | null;
+  tags: string | null;
+  focus_keyword: string | null;
+  secondary_keywords: string | null;
 };
 
 const CATEGORIES = ["Announcement", "News", "Research Commentary", "Press Release"];
+
+/** Live character count under a field, with a colour cue once it runs past the recommended length. */
+function CharCount({ length, recommended }: { length: number; recommended: number }) {
+  const over = length > recommended;
+  return (
+    <p className={`mt-1 text-xs ${over ? "text-burgundy" : "text-ink/40"}`}>
+      {length}/{recommended} characters{over ? " — longer than recommended" : ""}
+    </p>
+  );
+}
 
 export default function ArticleForm({ article }: { article?: Article }) {
   const router = useRouter();
@@ -29,6 +44,9 @@ export default function ArticleForm({ article }: { article?: Article }) {
   const [error, setError] = useState<string | null>(null);
   const [imageUrl, setImageUrl] = useState(article?.featured_image_url ?? "");
   const [uploading, setUploading] = useState(false);
+  const [excerptLength, setExcerptLength] = useState(article?.excerpt?.length ?? 0);
+  const [seoTitleLength, setSeoTitleLength] = useState(article?.seo_title?.length ?? 0);
+  const [seoDescLength, setSeoDescLength] = useState(article?.seo_description?.length ?? 0);
 
   async function handleImageChange(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -66,6 +84,11 @@ export default function ArticleForm({ article }: { article?: Article }) {
       author: String(form.get("author") || "") || null,
       category: String(form.get("category") || "") || null,
       featured_image_url: imageUrl || null,
+      seo_title: String(form.get("seo_title") || "") || null,
+      seo_description: String(form.get("seo_description") || "") || null,
+      tags: String(form.get("tags") || "") || null,
+      focus_keyword: String(form.get("focus_keyword") || "") || null,
+      secondary_keywords: String(form.get("secondary_keywords") || "") || null,
       published,
       published_at: publishedAtRaw
         ? new Date(publishedAtRaw).toISOString()
@@ -167,15 +190,20 @@ export default function ArticleForm({ article }: { article?: Article }) {
 
       <div>
         <label className="text-sm text-ink/70" htmlFor="excerpt">
-          Excerpt (optional)
+          Short summary (optional)
         </label>
+        <p className="mt-1 text-xs text-ink/50">
+          Shown on the News listing cards and as a pull-quote on the post itself.
+        </p>
         <textarea
           id="excerpt"
           name="excerpt"
           rows={2}
           defaultValue={article?.excerpt ?? ""}
+          onChange={(e) => setExcerptLength(e.target.value.length)}
           className="mt-1 w-full rounded-sm border border-gold/40 px-3 py-2 text-sm focus:border-burgundy focus:outline-none"
         />
+        <CharCount length={excerptLength} recommended={200} />
       </div>
 
       <div>
@@ -191,6 +219,90 @@ export default function ArticleForm({ article }: { article?: Article }) {
           required
           className="mt-1 w-full rounded-sm border border-gold/40 px-3 py-2 text-sm focus:border-burgundy focus:outline-none"
         />
+      </div>
+
+      <div className="rounded-sm border border-gold/30 bg-ivory-deep p-4">
+        <h2 className="font-display text-sm uppercase tracking-[0.15em] text-burgundy">
+          Search & Social Appearance
+        </h2>
+        <p className="mt-1 text-xs text-ink/50">
+          Optional — controls how this post looks in Google and when shared.
+          Leave blank to fall back to the title and short summary above.
+        </p>
+
+        <div className="mt-4 space-y-4">
+          <div>
+            <label className="text-sm text-ink/70" htmlFor="seo_title">
+              SEO title
+            </label>
+            <input
+              id="seo_title"
+              name="seo_title"
+              defaultValue={article?.seo_title ?? ""}
+              onChange={(e) => setSeoTitleLength(e.target.value.length)}
+              className="mt-1 w-full rounded-sm border border-gold/40 bg-white px-3 py-2 text-sm focus:border-burgundy focus:outline-none"
+            />
+            <CharCount length={seoTitleLength} recommended={60} />
+          </div>
+
+          <div>
+            <label className="text-sm text-ink/70" htmlFor="seo_description">
+              SEO description
+            </label>
+            <textarea
+              id="seo_description"
+              name="seo_description"
+              rows={2}
+              defaultValue={article?.seo_description ?? ""}
+              onChange={(e) => setSeoDescLength(e.target.value.length)}
+              className="mt-1 w-full rounded-sm border border-gold/40 bg-white px-3 py-2 text-sm focus:border-burgundy focus:outline-none"
+            />
+            <CharCount length={seoDescLength} recommended={160} />
+          </div>
+
+          <div>
+            <label className="text-sm text-ink/70" htmlFor="focus_keyword">
+              Main keyword
+            </label>
+            <p className="mt-1 text-xs text-ink/50">
+              The single phrase you most want this post to be found for.
+            </p>
+            <input
+              id="focus_keyword"
+              name="focus_keyword"
+              defaultValue={article?.focus_keyword ?? ""}
+              className="mt-1 w-full rounded-sm border border-gold/40 bg-white px-3 py-2 text-sm focus:border-burgundy focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="text-sm text-ink/70" htmlFor="secondary_keywords">
+              Other keywords
+            </label>
+            <p className="mt-1 text-xs text-ink/50">Comma-separated.</p>
+            <input
+              id="secondary_keywords"
+              name="secondary_keywords"
+              defaultValue={article?.secondary_keywords ?? ""}
+              className="mt-1 w-full rounded-sm border border-gold/40 bg-white px-3 py-2 text-sm focus:border-burgundy focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="text-sm text-ink/70" htmlFor="tags">
+              Tags
+            </label>
+            <p className="mt-1 text-xs text-ink/50">
+              Comma-separated. Shown as labels at the bottom of the post.
+            </p>
+            <input
+              id="tags"
+              name="tags"
+              defaultValue={article?.tags ?? ""}
+              className="mt-1 w-full rounded-sm border border-gold/40 bg-white px-3 py-2 text-sm focus:border-burgundy focus:outline-none"
+            />
+          </div>
+        </div>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
