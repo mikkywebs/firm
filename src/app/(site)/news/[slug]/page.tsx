@@ -1,31 +1,13 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { org } from "@/lib/content";
-import { createClient } from "@/lib/supabase/server";
-
-type Article = {
-  title: string;
-  content: string;
-  author: string | null;
-  published_at: string | null;
-  featured_image_url: string | null;
-  category: string | null;
-};
-
-async function getArticle(slug: string): Promise<Article | null> {
-  try {
-    const supabase = await createClient();
-    const { data } = await supabase
-      .from("articles")
-      .select("title, content, author, published_at, featured_image_url, category")
-      .eq("slug", slug)
-      .eq("published", true)
-      .single();
-    return data;
-  } catch {
-    return null;
-  }
-}
+import { getArticleBySlug, getRelatedArticles } from "@/lib/news-data";
+import { readingTime } from "@/lib/reading-time";
+import SocialShareButtons from "@/components/article/SocialShareButtons";
+import RelatedArticles from "@/components/article/RelatedArticles";
+import Reveal from "@/components/Reveal";
 
 export async function generateMetadata({
   params,
@@ -33,8 +15,11 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = await getArticle(slug);
-  return { title: article ? `${article.title} — ${org.shortName}` : org.shortName };
+  const article = await getArticleBySlug(slug);
+  return {
+    title: article ? `${article.title} — ${org.shortName}` : org.shortName,
+    description: article?.excerpt ?? undefined,
+  };
 }
 
 export default async function ArticlePage({
@@ -43,26 +28,81 @@ export default async function ArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const article = await getArticle(slug);
+  const article = await getArticleBySlug(slug);
   if (!article) notFound();
+
+  const related = await getRelatedArticles(article.id, article.category);
+  const minutes = readingTime(article.content);
+  const paragraphs = article.content.split(/\n{2,}/).filter((p) => p.trim());
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-      {article.category && (
-        <span className="text-xs uppercase tracking-wide text-burgundy">
-          {article.category}
-        </span>
+      <Link href="/news" className="text-sm text-burgundy hover:text-plum">
+        ← Back to News & Blog
+      </Link>
+
+      <Reveal className="mt-6">
+        <div className="flex flex-wrap items-center gap-3">
+          {article.category && (
+            <span className="rounded-full bg-burgundy px-3 py-1 text-xs font-semibold uppercase tracking-wider text-ivory">
+              {article.category}
+            </span>
+          )}
+          <span className="text-xs font-medium text-ink/50">{minutes} min read</span>
+        </div>
+
+        <h1 className="font-display mt-4 text-3xl leading-tight text-ink sm:text-4xl">
+          {article.title}
+        </h1>
+
+        {article.excerpt && (
+          <p className="prose-firm mt-5 border-l-4 border-gold pl-4 text-ink/70">
+            {article.excerpt}
+          </p>
+        )}
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-gold/20 py-4">
+          <p className="text-sm text-ink/60">
+            {[
+              article.author ? `By ${article.author}` : "By FIRM",
+              article.published_at &&
+                new Date(article.published_at).toLocaleDateString(undefined, {
+                  dateStyle: "long",
+                }),
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+          <SocialShareButtons title={article.title} path={`/news/${article.slug}`} />
+        </div>
+      </Reveal>
+
+      {article.featured_image_url && (
+        <Reveal className="relative mt-8 aspect-video w-full overflow-hidden rounded-sm border border-gold/30 bg-ivory-deep">
+          <Image
+            src={article.featured_image_url}
+            alt={article.title}
+            fill
+            className="object-cover"
+            priority
+          />
+        </Reveal>
       )}
-      <h1 className="font-display mt-2 text-3xl text-ink sm:text-4xl">
-        {article.title}
-      </h1>
-      <p className="mt-3 text-sm text-ink/50">
-        {[article.author, article.published_at].filter(Boolean).join(" · ")}
-      </p>
-      <div className="gold-rule mt-6" />
-      <div className="prose prose-neutral mt-8 max-w-none whitespace-pre-wrap leading-relaxed text-ink/90">
-        {article.content}
+
+      <Reveal className="prose-firm mt-10 text-ink/90">
+        {paragraphs.map((p, i) => (
+          <p key={i} className={i > 0 ? "mt-6" : ""}>
+            {p}
+          </p>
+        ))}
+      </Reveal>
+
+      <div className="mt-10 flex items-center justify-between border-t border-gold/20 pt-6">
+        <span className="text-sm text-ink/60">Share this article</span>
+        <SocialShareButtons title={article.title} path={`/news/${article.slug}`} />
       </div>
+
+      <RelatedArticles articles={related} />
     </article>
   );
 }

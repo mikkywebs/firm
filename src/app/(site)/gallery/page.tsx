@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Reveal from "@/components/Reveal";
 import { org } from "@/lib/content";
 import { createClient } from "@/lib/supabase/server";
 
@@ -49,8 +50,8 @@ export default async function GalleryPage() {
           </p>
         ) : (
           <div className="space-y-16">
-            {albums.map((album) => (
-              <div key={album.id}>
+            {albums.map((album, i) => (
+              <Reveal key={album.id} delay={Math.min(i * 0.1, 0.3)}>
                 <h2 className="font-display text-2xl text-ink">{album.title}</h2>
                 <div className="gold-rule mt-4" />
                 <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -71,7 +72,7 @@ export default async function GalleryPage() {
                     </figure>
                   ))}
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         )}

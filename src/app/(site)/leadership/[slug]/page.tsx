@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import Reveal from "@/components/Reveal";
 import { org } from "@/lib/content";
 import { getLeadershipBySlug } from "@/lib/leadership-data";
 
@@ -40,7 +41,7 @@ export default async function LeadershipProfilePage({
         ← Back to Leadership
       </Link>
 
-      <div className="mt-8 flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-left sm:gap-8">
+      <Reveal className="mt-8 flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-left sm:gap-8">
         <div className="aspect-square w-40 shrink-0 overflow-hidden rounded-full border-2 border-gold/60 bg-ivory-deep flex items-center justify-center">
           {member.photo_url ? (
             <Image
@@ -62,19 +63,19 @@ export default async function LeadershipProfilePage({
             {member.position}
           </p>
         </div>
-      </div>
+      </Reveal>
 
       <div className="gold-rule mt-10" />
 
-      <div className="mt-8">
+      <Reveal className="mt-8">
         {member.bio ? (
-          <p className="leading-relaxed text-ink/80">{member.bio}</p>
+          <p className="prose-firm text-ink/80">{member.bio}</p>
         ) : (
           <p className="italic text-ink/50">
             Full biography to be added by the administrator.
           </p>
         )}
-      </div>
+      </Reveal>
     </section>
   );
 }

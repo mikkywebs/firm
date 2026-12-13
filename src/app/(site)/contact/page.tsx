@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Reveal from "@/components/Reveal";
 import { org, corporateInfo } from "@/lib/content";
 
 export default function ContactPage() {
@@ -39,7 +40,7 @@ export default function ContactPage() {
       </section>
 
       <section className="mx-auto grid max-w-4xl gap-12 px-4 py-16 sm:grid-cols-2 sm:px-6">
-        <div>
+        <Reveal direction="left">
           <h2 className="font-display text-xl text-ink">Institutional Enquiries</h2>
           <p className="mt-4 text-sm leading-relaxed text-ink/70">
             {org.fullName} welcomes enquiries from researchers, partners,
@@ -51,8 +52,9 @@ export default function ContactPage() {
               <dd>{corporateInfo.registeredAddress}</dd>
             </div>
           </dl>
-        </div>
+        </Reveal>
 
+        <Reveal direction="right">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="text-sm text-ink/70" htmlFor="name">
@@ -117,6 +119,7 @@ export default function ContactPage() {
             </p>
           )}
         </form>
+        </Reveal>
       </section>
     </>
   );

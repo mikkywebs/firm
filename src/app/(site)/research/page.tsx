@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Reveal from "@/components/Reveal";
 import { org, featuredBook, pressLinks } from "@/lib/content";
 import { createClient } from "@/lib/supabase/server";
 
@@ -40,7 +41,7 @@ export default async function ResearchPage() {
         <div className="gold-rule mx-auto mt-4 w-40" />
       </section>
 
-      <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+      <Reveal className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
         <h2 className="font-display text-sm uppercase tracking-[0.2em] text-burgundy">
           Featured Book
         </h2>
@@ -74,10 +75,10 @@ export default async function ResearchPage() {
             </ul>
           </div>
         )}
-      </section>
+      </Reveal>
 
       <section className="bg-ivory-deep">
-        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+        <Reveal className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
           <h2 className="font-display text-2xl text-ink">Additional Publications</h2>
           <div className="gold-rule mt-4" />
           {publications.length === 0 ? (
@@ -111,7 +112,7 @@ export default async function ResearchPage() {
               ))}
             </ul>
           )}
-        </div>
+        </Reveal>
       </section>
     </>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import Reveal from "@/components/Reveal";
 import { org } from "@/lib/content";
 import { getPublishedLeadership } from "@/lib/leadership-data";
 
@@ -32,8 +33,9 @@ export default async function LeadershipPage() {
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          {members.map((member) => (
-            <Link key={member.slug} href={`/leadership/${member.slug}`} className="group block">
+          {members.map((member, i) => (
+            <Reveal key={member.slug} delay={Math.min((i % 6) * 0.06, 0.3)}>
+            <Link href={`/leadership/${member.slug}`} className="group block">
               <div className="aspect-square w-full overflow-hidden rounded-sm border border-gold/30 bg-ivory-deep flex items-center justify-center transition group-hover:border-gold">
                 {member.photo_url ? (
                   <Image
@@ -57,6 +59,7 @@ export default async function LeadershipPage() {
                 </p>
               )}
             </Link>
+            </Reveal>
           ))}
         </div>
       </section>

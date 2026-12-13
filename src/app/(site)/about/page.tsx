@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Reveal from "@/components/Reveal";
 import { org, corporateInfo } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -25,13 +26,15 @@ export default function AboutPage() {
       </section>
 
       <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-        <p className="font-display text-xl leading-relaxed text-ink">
-          {org.description}
-        </p>
+        <Reveal>
+          <p className="prose-firm font-display text-xl text-ink">
+            {org.description}
+          </p>
+        </Reveal>
       </section>
 
       <section className="bg-ivory-deep">
-        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+        <Reveal className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
           <div className="grid gap-10 sm:grid-cols-3">
             <div>
               <h2 className="font-display text-sm uppercase tracking-[0.2em] text-burgundy">
@@ -58,20 +61,22 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-        <h2 className="font-display text-2xl text-ink">Institutional Information</h2>
-        <div className="gold-rule mt-4" />
-        <dl className="mt-8 divide-y divide-gold/20 border-y border-gold/20">
-          {corporateRows.map(([label, value]) => (
-            <div key={label} className="grid grid-cols-3 gap-4 py-3">
-              <dt className="text-sm text-burgundy">{label}</dt>
-              <dd className="col-span-2 text-sm text-ink">{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <Reveal>
+          <h2 className="font-display text-2xl text-ink">Institutional Information</h2>
+          <div className="gold-rule mt-4" />
+          <dl className="mt-8 divide-y divide-gold/20 border-y border-gold/20">
+            {corporateRows.map(([label, value]) => (
+              <div key={label} className="grid grid-cols-3 gap-4 py-3">
+                <dt className="text-sm text-burgundy">{label}</dt>
+                <dd className="col-span-2 text-sm text-ink">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
       </section>
     </>
   );

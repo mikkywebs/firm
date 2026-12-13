@@ -31,14 +31,34 @@
   --font-body: var(--font-source-serif);
 }
 
+html {
+  /* Raises the base size every rem-based Tailwind utility scales from, so
+     body copy reads larger and more comfortably site-wide (default 16px
+     browser base -> 18px here, a deliberate, readable increase). */
+  font-size: 18px;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body), Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
 }
 
 .font-display {
   font-family: var(--font-display), Georgia, serif;
+}
+
+/* Long-form reading copy (article bodies, bios, mission text): a touch
+   larger again than the body default, with generous leading. */
+.prose-firm {
+  font-size: 1.1875rem;
+  line-height: 1.85;
+}
+
+.prose-firm p + p {
+  margin-top: 1.4em;
 }
 
 /* Thin gold rule, used as a recurring institutional motif */

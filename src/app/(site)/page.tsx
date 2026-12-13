@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import Logo from "@/components/Logo";
+import Reveal from "@/components/Reveal";
 import { org, featuredBook } from "@/lib/content";
 import { getPublishedLeadership } from "@/lib/leadership-data";
 import { getSectionVisibility } from "@/lib/section-visibility";
@@ -57,18 +58,20 @@ export default async function Home() {
 
       {/* Mission */}
       <section className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6">
-        <h2 className="font-display text-sm uppercase tracking-[0.25em] text-burgundy">
-          Our Mission
-        </h2>
-        <p className="font-display mt-5 text-balance text-xl leading-relaxed text-ink sm:text-2xl">
-          {org.description}
-        </p>
+        <Reveal>
+          <h2 className="font-display text-sm uppercase tracking-[0.25em] text-burgundy">
+            Our Mission
+          </h2>
+          <p className="font-display mt-5 text-balance text-xl leading-relaxed text-ink sm:text-2xl">
+            {org.description}
+          </p>
+        </Reveal>
       </section>
 
       {/* President's introduction */}
       {president && (
         <section className="bg-ivory-deep">
-          <div className="mx-auto grid max-w-5xl gap-10 px-4 py-20 sm:grid-cols-3 sm:px-6 sm:items-center">
+          <Reveal className="mx-auto grid max-w-5xl gap-10 px-4 py-20 sm:grid-cols-3 sm:px-6 sm:items-center">
             <div className="sm:col-span-1">
               <div className="aspect-square w-full max-w-[220px] overflow-hidden rounded-full border-2 border-gold/60 bg-plum/10 mx-auto flex items-center justify-center">
                 {president.photo_url ? (
@@ -100,7 +103,7 @@ export default async function Home() {
                 {president.position}, FIRM
               </p>
               {president.bio && (
-                <p className="mt-5 leading-relaxed text-ink/80">
+                <p className="prose-firm mt-5 text-ink/80">
                   {president.bio.slice(0, 260)}…
                 </p>
               )}
@@ -111,23 +114,25 @@ export default async function Home() {
                 Read full biography
               </Link>
             </div>
-          </div>
+          </Reveal>
         </section>
       )}
 
       {/* Leadership highlights */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <div className="flex items-end justify-between">
-          <h2 className="font-display text-2xl text-ink">Leadership Highlights</h2>
-          <Link href="/leadership" className="text-sm text-burgundy hover:text-plum">
-            View all →
-          </Link>
-        </div>
-        <div className="gold-rule mt-4" />
+        <Reveal>
+          <div className="flex items-end justify-between">
+            <h2 className="font-display text-2xl text-ink">Leadership Highlights</h2>
+            <Link href="/leadership" className="text-sm text-burgundy hover:text-plum">
+              View all →
+            </Link>
+          </div>
+          <div className="gold-rule mt-4" />
+        </Reveal>
         <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {members.slice(0, 4).map((member) => (
+          {members.slice(0, 4).map((member, i) => (
+            <Reveal key={member.slug} delay={i * 0.08}>
             <Link
-              key={member.slug}
               href={`/leadership/${member.slug}`}
               className="group block"
             >
@@ -149,6 +154,7 @@ export default async function Home() {
               <p className="font-display mt-3 text-sm text-ink">{member.name}</p>
               <p className="text-xs text-burgundy">{member.position}</p>
             </Link>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -157,7 +163,7 @@ export default async function Home() {
           article is published; the Featured Book always shows since
           that's real, supplied content. */}
       <section className="bg-ivory-deep">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <Reveal className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <div className={hasNews ? "grid gap-12 sm:grid-cols-2" : "mx-auto max-w-md"}>
             {hasNews && (
               <div>
@@ -188,26 +194,28 @@ export default async function Home() {
               </Link>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Upcoming events — hidden until at least one is published */}
       {hasEvents && (
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <div className="flex items-end justify-between">
-            <h2 className="font-display text-2xl text-ink">Upcoming Events</h2>
-            <Link href="/events" className="text-sm text-burgundy hover:text-plum">
-              View all →
-            </Link>
-          </div>
-          <div className="gold-rule mt-4" />
+          <Reveal>
+            <div className="flex items-end justify-between">
+              <h2 className="font-display text-2xl text-ink">Upcoming Events</h2>
+              <Link href="/events" className="text-sm text-burgundy hover:text-plum">
+                View all →
+              </Link>
+            </div>
+            <div className="gold-rule mt-4" />
+          </Reveal>
         </section>
       )}
 
       {/* Gallery highlights — hidden until at least one album is published */}
       {hasGallery && (
         <section className="bg-ivory-deep">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <Reveal className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <div className="flex items-end justify-between">
               <h2 className="font-display text-2xl text-ink">Gallery</h2>
               <Link href="/gallery" className="text-sm text-burgundy hover:text-plum">
@@ -215,24 +223,26 @@ export default async function Home() {
               </Link>
             </div>
             <div className="gold-rule mt-4" />
-          </div>
+          </Reveal>
         </section>
       )}
 
       {/* Contact */}
       <section className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6">
-        <h2 className="font-display text-2xl text-ink">Get in Touch</h2>
-        <div className="gold-rule mx-auto mt-4 w-40" />
-        <p className="mt-6 text-ink/70">
-          For institutional enquiries, research collaboration or media
-          requests, reach out to FIRM.
-        </p>
-        <Link
-          href="/contact"
-          className="mt-6 inline-block rounded-sm bg-burgundy px-6 py-3 text-sm font-medium tracking-wide text-ivory transition hover:bg-burgundy-deep"
-        >
-          Contact FIRM
-        </Link>
+        <Reveal>
+          <h2 className="font-display text-2xl text-ink">Get in Touch</h2>
+          <div className="gold-rule mx-auto mt-4 w-40" />
+          <p className="mt-6 text-ink/70">
+            For institutional enquiries, research collaboration or media
+            requests, reach out to FIRM.
+          </p>
+          <Link
+            href="/contact"
+            className="mt-6 inline-block rounded-sm bg-burgundy px-6 py-3 text-sm font-medium tracking-wide text-ivory transition hover:bg-burgundy-deep"
+          >
+            Contact FIRM
+          </Link>
+        </Reveal>
       </section>
     </>
   );

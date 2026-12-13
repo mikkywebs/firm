@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Reveal from "@/components/Reveal";
 import { org } from "@/lib/content";
 import { createClient } from "@/lib/supabase/server";
 
@@ -45,6 +46,7 @@ export default async function EventsPage() {
       </section>
 
       <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+        <Reveal>
         <h2 className="font-display text-2xl text-ink">Upcoming</h2>
         <div className="gold-rule mt-4" />
         {upcoming.length === 0 ? (
@@ -89,6 +91,7 @@ export default async function EventsPage() {
             </ul>
           </>
         )}
+        </Reveal>
       </section>
     </>
   );

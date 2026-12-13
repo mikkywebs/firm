@@ -3,6 +3,8 @@ import Logo from "./Logo";
 import { org, corporateInfo, type NavItem } from "@/lib/content";
 
 export default function Footer({ nav }: { nav: NavItem[] }) {
+  const hasNews = nav.some((item) => item.href === "/news");
+
   return (
     <footer className="border-t border-gold/30 bg-plum-deep text-ivory-deep">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
@@ -32,6 +34,13 @@ export default function Footer({ nav }: { nav: NavItem[] }) {
                   </Link>
                 </li>
               ))}
+              {hasNews && (
+                <li>
+                  <a href="/feed.xml" className="hover:text-gold-light">
+                    RSS Feed
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
 
