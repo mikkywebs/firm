@@ -12,7 +12,7 @@ export default async function EditArticlePage({
   const { data: article } = await supabase
     .from("articles")
     .select(
-      "id, slug, title, excerpt, content, author, category, featured_image_url, published, published_at, seo_title, seo_description, tags, focus_keyword, secondary_keywords",
+      "id, slug, title, excerpt, content, author, category, editorial_feature, featured_image_url, published, published_at, seo_title, seo_description, tags, focus_keyword, secondary_keywords",
     )
     .eq("id", id)
     .single();

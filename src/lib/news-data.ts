@@ -9,6 +9,7 @@ export type ArticleSummary = {
   published_at: string | null;
   featured_image_url: string | null;
   category: string | null;
+  editorial_feature: string | null;
   content: string;
   seo_title: string | null;
   seo_description: string | null;
@@ -20,7 +21,7 @@ export type ArticleSummary = {
 export type Article = ArticleSummary;
 
 const FIELDS =
-  "id, slug, title, excerpt, content, author, category, featured_image_url, published_at, seo_title, seo_description, tags, focus_keyword, secondary_keywords";
+  "id, slug, title, excerpt, content, author, category, editorial_feature, featured_image_url, published_at, seo_title, seo_description, tags, focus_keyword, secondary_keywords";
 
 export async function getPublishedArticles(): Promise<ArticleSummary[]> {
   try {

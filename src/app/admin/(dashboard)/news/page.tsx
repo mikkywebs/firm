@@ -2,11 +2,13 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { describeError } from "@/lib/describe-error";
 import { getCategoryBySlug } from "@/lib/categories";
+import { getFeatureBySlug } from "@/lib/editorial-features";
 
 type ArticleRow = {
   id: string;
   title: string;
   category: string | null;
+  editorial_feature: string | null;
   published: boolean;
   published_at: string | null;
 };
@@ -20,7 +22,7 @@ async function getArticles(): Promise<{
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("articles")
-      .select("id, title, category, published, published_at")
+      .select("id, title, category, editorial_feature, published, published_at")
       .order("created_at", { ascending: false });
     if (error) throw error;
     return { items: data ?? [], configured: true };
@@ -68,6 +70,9 @@ export default async function AdminNewsPage() {
               <p className="text-sm text-ink">{a.title}</p>
               <p className="text-xs text-ink/50">
                 {getCategoryBySlug(a.category)?.name ?? "Uncategorized"}
+                {getFeatureBySlug(a.editorial_feature) && (
+                  <> · {getFeatureBySlug(a.editorial_feature)?.name}</>
+                )}
                 {a.published_at
                   ? ` · ${new Date(a.published_at).toLocaleDateString(undefined, {
                       dateStyle: "medium",

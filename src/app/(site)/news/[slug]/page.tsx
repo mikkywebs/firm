@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { org } from "@/lib/content";
 import { getCategoryBySlug } from "@/lib/categories";
+import { getFeatureBySlug } from "@/lib/editorial-features";
 import { getArticleBySlug, getRelatedArticles } from "@/lib/news-data";
 import { readingTime } from "@/lib/reading-time";
 import SocialShareButtons from "@/components/article/SocialShareButtons";
@@ -49,6 +50,7 @@ export default async function ArticlePage({
 
   const related = await getRelatedArticles(article.id, article.category);
   const category = getCategoryBySlug(article.category);
+  const feature = getFeatureBySlug(article.editorial_feature);
   const minutes = readingTime(article.content);
   const paragraphs = article.content.split(/\n{2,}/).filter((p) => p.trim());
   const tags = (article.tags ?? "")
@@ -71,6 +73,11 @@ export default async function ArticlePage({
             >
               {category.name}
             </Link>
+          )}
+          {feature && (
+            <span className="rounded-full border border-gold/50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold">
+              {feature.name}
+            </span>
           )}
           <span className="text-xs font-medium text-ink/50">{minutes} min read</span>
         </div>

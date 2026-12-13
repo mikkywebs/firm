@@ -8,6 +8,13 @@ export type Category = {
   metaDescription: string;
   /** ~50–100 words, shown at the top of the category's public archive page. */
   description: string;
+  /**
+   * FIRM's two signature categories (Reparations and the Nigeria-Biafra
+   * War) anchor the site's core identity; the rest establish its wider
+   * international research and advocacy scope. Listed first and flagged
+   * so they can be called out anywhere this list is used.
+   */
+  signature?: boolean;
 };
 
 /**
@@ -18,15 +25,6 @@ export type Category = {
  */
 export const categories: Category[] = [
   {
-    slug: "historical-justice",
-    name: "Historical Justice",
-    seoTitle: "Historical Truth & Documentation | FIRM",
-    metaDescription:
-      "Explore FIRM's research and documentation of the historical truth behind war, slavery, colonialism and other injustices facing Indigenous and Biafran communities.",
-    description:
-      "FIRM's Historical Justice category gathers research, archival evidence and firsthand testimony documenting the wars, enslavement, colonial rule and internal colonialism that have harmed Indigenous peoples and the Biafran community. These articles aim to establish an accurate historical record — the necessary foundation for any claim to reparative justice — covering primary sources, survivor accounts and scholarly analysis of events that are too often undocumented, disputed or deliberately obscured.",
-  },
-  {
     slug: "reparations",
     name: "Reparations",
     seoTitle: "Reparations & Restorative Justice | FIRM",
@@ -34,6 +32,7 @@ export const categories: Category[] = [
       "Explore historical reparations, restorative justice, Indigenous rights, restitution and global efforts to address historical injustices.",
     description:
       "Explore research, analysis and perspectives on reparations and restorative justice, including compensation, restitution, historical accountability and the rights of communities affected by colonialism, slavery, war and other historical injustices.",
+    signature: true,
   },
   {
     slug: "nigeria-biafra-war",
@@ -43,6 +42,16 @@ export const categories: Category[] = [
       "Read FIRM's research and commentary on the Nigeria-Biafra War, its humanitarian toll, and the case for national atonement and reparative justice.",
     description:
       "This category brings together FIRM's research, commentary and advocacy on the 1967–1970 Nigeria-Biafra War — its causes, humanitarian cost and lasting impact on Igbo and other affected communities. Articles examine the historical record, the economics of the conflict, and the ongoing case for national atonement, including works such as Nigeria-Biafra War E.Con.O.My: Reparative Justice for Stolen Wealth and the Case for National Atonement.",
+    signature: true,
+  },
+  {
+    slug: "historical-justice",
+    name: "Historical Justice",
+    seoTitle: "Historical Truth & Documentation | FIRM",
+    metaDescription:
+      "Explore FIRM's research and documentation of the historical truth behind war, slavery, colonialism and other injustices facing Indigenous and Biafran communities.",
+    description:
+      "FIRM's Historical Justice category gathers research, archival evidence and firsthand testimony documenting the wars, enslavement, colonial rule and internal colonialism that have harmed Indigenous peoples and the Biafran community. These articles aim to establish an accurate historical record — the necessary foundation for any claim to reparative justice — covering primary sources, survivor accounts and scholarly analysis of events that are too often undocumented, disputed or deliberately obscured.",
   },
   {
     slug: "colonialism",

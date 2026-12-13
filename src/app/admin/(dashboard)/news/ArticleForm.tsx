@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { slugify } from "@/lib/slugify";
 import { toLocalInputValue } from "@/lib/datetime-local";
 import { categories } from "@/lib/categories";
+import { editorialFeatures } from "@/lib/editorial-features";
 
 type Article = {
   id: string;
@@ -16,6 +17,7 @@ type Article = {
   content: string;
   author: string | null;
   category: string | null;
+  editorial_feature: string | null;
   featured_image_url: string | null;
   published: boolean;
   published_at: string | null;
@@ -46,6 +48,8 @@ export default function ArticleForm({ article }: { article?: Article }) {
   const [excerptLength, setExcerptLength] = useState(article?.excerpt?.length ?? 0);
   const [seoTitleLength, setSeoTitleLength] = useState(article?.seo_title?.length ?? 0);
   const [seoDescLength, setSeoDescLength] = useState(article?.seo_description?.length ?? 0);
+  const [featureSlug, setFeatureSlug] = useState(article?.editorial_feature ?? "");
+  const featurePurpose = editorialFeatures.find((f) => f.slug === featureSlug)?.purpose;
 
   async function handleImageChange(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -82,6 +86,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
       content: String(form.get("content") || ""),
       author: String(form.get("author") || "") || null,
       category: String(form.get("category") || "") || null,
+      editorial_feature: String(form.get("editorial_feature") || "") || null,
       featured_image_url: imageUrl || null,
       seo_title: String(form.get("seo_title") || "") || null,
       seo_description: String(form.get("seo_description") || "") || null,
@@ -186,6 +191,30 @@ export default function ArticleForm({ article }: { article?: Article }) {
             ))}
           </select>
         </div>
+      </div>
+
+      <div>
+        <label className="text-sm text-ink/70" htmlFor="editorial_feature">
+          Editorial feature (optional)
+        </label>
+        <p className="mt-1 text-xs text-ink/50">
+          A recurring column this post belongs to, independent of its category.
+        </p>
+        <select
+          id="editorial_feature"
+          name="editorial_feature"
+          value={featureSlug}
+          onChange={(e) => setFeatureSlug(e.target.value)}
+          className="mt-1 w-full rounded-sm border border-gold/40 bg-white px-3 py-2 text-sm focus:border-burgundy focus:outline-none"
+        >
+          <option value="">— None —</option>
+          {editorialFeatures.map((f) => (
+            <option key={f.slug} value={f.slug}>
+              {f.name}
+            </option>
+          ))}
+        </select>
+        {featurePurpose && <p className="mt-1 text-xs text-ink/40">{featurePurpose}</p>}
       </div>
 
       <div>
