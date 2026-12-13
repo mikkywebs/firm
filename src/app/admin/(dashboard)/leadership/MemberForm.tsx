@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
+import { prepareLeadershipPhoto, LEADERSHIP_PHOTO_SIZE } from "@/lib/leadership-photo";
 
 type Member = {
   id: string;
@@ -30,24 +31,37 @@ export default function MemberForm({ member }: { member?: Member }) {
   const [error, setError] = useState<string | null>(null);
   const [photoUrl, setPhotoUrl] = useState(member?.photo_url ?? "");
   const [uploading, setUploading] = useState(false);
+  const [photoNotice, setPhotoNotice] = useState<string | null>(null);
 
   async function handlePhotoChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
     setError(null);
-    const path = `${Date.now()}-${file.name}`;
-    const { error: uploadError } = await supabase.storage
-      .from("leadership-photos")
-      .upload(path, file, { upsert: true });
-    if (uploadError) {
-      setError(`Photo upload failed: ${uploadError.message}`);
+    setPhotoNotice(null);
+
+    try {
+      const { blob, upscaled } = await prepareLeadershipPhoto(file);
+      const path = `${Date.now()}.jpg`;
+      const { error: uploadError } = await supabase.storage
+        .from("leadership-photos")
+        .upload(path, blob, { upsert: true, contentType: "image/jpeg" });
+      if (uploadError) {
+        setError(`Photo upload failed: ${uploadError.message}`);
+        return;
+      }
+      const { data } = supabase.storage.from("leadership-photos").getPublicUrl(path);
+      setPhotoUrl(data.publicUrl);
+      if (upscaled) {
+        setPhotoNotice(
+          `That photo was smaller than ${LEADERSHIP_PHOTO_SIZE}×${LEADERSHIP_PHOTO_SIZE}px, so it was enlarged slightly and may look a little soft. It was still saved — a higher-resolution photo will look sharper.`,
+        );
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Photo upload failed.");
+    } finally {
       setUploading(false);
-      return;
     }
-    const { data } = supabase.storage.from("leadership-photos").getPublicUrl(path);
-    setPhotoUrl(data.publicUrl);
-    setUploading(false);
   }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -110,7 +124,15 @@ export default function MemberForm({ member }: { member?: Member }) {
             disabled={uploading}
             className="mt-1 text-sm"
           />
-          {uploading && <p className="text-xs text-ink/50">Uploading…</p>}
+          <p className="mt-1 max-w-xs text-xs text-ink/50">
+            Any size works — it&rsquo;s automatically centre-cropped to a
+            square and resized to {LEADERSHIP_PHOTO_SIZE}×{LEADERSHIP_PHOTO_SIZE}px,
+            so every member photo comes out the same size.
+          </p>
+          {uploading && <p className="text-xs text-ink/50">Preparing and uploading…</p>}
+          {photoNotice && (
+            <p className="mt-1 max-w-xs text-xs italic text-burgundy">{photoNotice}</p>
+          )}
         </div>
       </div>
 
