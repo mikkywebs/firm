@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Logo from "@/components/Logo";
 import Reveal from "@/components/Reveal";
+import QuoteSlideshow from "@/components/QuoteSlideshow";
 import { org, featuredBook } from "@/lib/content";
 import { getPublishedLeadership } from "@/lib/leadership-data";
 import { getSectionVisibility } from "@/lib/section-visibility";
@@ -56,16 +57,16 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Mission */}
-      <section className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6">
+      {/* Quotes */}
+      <section className="mx-auto max-w-4xl px-4 py-20 sm:px-6">
         <Reveal>
-          <h2 className="font-display text-sm uppercase tracking-[0.25em] text-burgundy">
-            Our Mission
+          <h2 className="text-center font-display text-sm uppercase tracking-[0.25em] text-burgundy">
+            In Our Words
           </h2>
-          <p className="font-display mt-5 text-balance text-xl leading-relaxed text-ink sm:text-2xl">
-            {org.description}
-          </p>
         </Reveal>
+        <div className="mt-8">
+          <QuoteSlideshow />
+        </div>
       </section>
 
       {/* President's introduction */}
