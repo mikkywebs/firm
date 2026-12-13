@@ -13,15 +13,22 @@ export const org = {
     "FIRM: Fair Indigenous Reparations Mandate was founded to research, document and advocate for reparative justice for Indigenous peoples who have been socially harmed by war, slavery, colonialism, neocolonialism and internal colonialism.",
 };
 
-// Mission / Vision / Objectives shown on the About page. Left blank until
-// supplied — see the note above about not inventing facts. Once Michael
-// provides the wording, put it here as the site-wide default; the admin
-// dashboard (/admin/about) can also override it at any time, and a saved
-// admin edit always takes precedence over these defaults.
+// Mission / Vision / Objectives shown on the About page. Drafted from the
+// founding purpose, officers' record and published work Michael supplied —
+// wording only, no added facts. The admin dashboard (/admin/about) can
+// override this at any time, and a saved admin edit always takes
+// precedence over these defaults.
 export const aboutContent = {
-  mission: "",
-  vision: "",
-  objectives: "",
+  mission:
+    "FIRM: Fair Indigenous Reparations Mandate exists to research, document, and advocate for reparative justice on behalf of Indigenous peoples harmed by war, slavery, colonialism, neocolonialism, and internal colonialism.",
+  vision:
+    "A future in which this history is fully documented and publicly acknowledged, and in which reparative action — not recognition alone — restores what was taken from the communities who were harmed.",
+  objectives: [
+    "Research and document the historical and ongoing harms of war, slavery, colonialism, neocolonialism, and internal colonialism against Indigenous peoples.",
+    "Advocate for reparative justice and public reckoning on behalf of affected communities.",
+    "Publish and promote scholarship that advances this record, including works such as Nigeria-Biafra War E.Con.O.My: Reparative Justice for Stolen Wealth and the Case for National Atonement.",
+    "Raise public awareness of these issues through media, publications, and public engagement.",
+  ].join("\n"),
 };
 
 export const corporateInfo = {
