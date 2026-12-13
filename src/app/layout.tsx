@@ -15,9 +15,19 @@ const sourceSerif = Source_Serif_4({
   weight: ["400", "500", "600"],
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://firmadvocacy.org";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: `${org.shortName} — ${org.fullName}`,
   description: org.description,
+  openGraph: {
+    title: `${org.shortName} — ${org.fullName}`,
+    description: org.description,
+    url: siteUrl,
+    siteName: org.shortName,
+    type: "website",
+  },
 };
 
 export default function RootLayout({

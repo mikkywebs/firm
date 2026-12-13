@@ -91,3 +91,28 @@ body {
 .animate-fade-up {
   animation: fade-up 0.7s ease-out both;
 }
+
+/* Seasonal (Christmas-period only) falling accent — see SeasonalSnow.tsx */
+@keyframes seasonal-fall {
+  from {
+    transform: translate(0, -5vh) rotate(0deg);
+  }
+  to {
+    transform: translate(var(--drift), 105vh) rotate(180deg);
+  }
+}
+
+.seasonal-flake {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  animation-name: seasonal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-flake {
+    display: none;
+  }
+}
