@@ -13,6 +13,17 @@ export const org = {
     "FIRM: Fair Indigenous Reparations Mandate was founded to research, document and advocate for reparative justice for Indigenous peoples who have been socially harmed by war, slavery, colonialism, neocolonialism and internal colonialism.",
 };
 
+// Mission / Vision / Objectives shown on the About page. Left blank until
+// supplied — see the note above about not inventing facts. Once Michael
+// provides the wording, put it here as the site-wide default; the admin
+// dashboard (/admin/about) can also override it at any time, and a saved
+// admin edit always takes precedence over these defaults.
+export const aboutContent = {
+  mission: "",
+  vision: "",
+  objectives: "",
+};
+
 export const corporateInfo = {
   incorporated: "March 11, 2024",
   jurisdiction: "Virginia, USA",
