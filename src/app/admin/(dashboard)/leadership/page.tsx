@@ -10,7 +10,11 @@ type Member = {
   published: boolean;
 };
 
-async function getMembers(): Promise<{ members: Member[]; configured: boolean }> {
+async function getMembers(): Promise<{
+  members: Member[];
+  configured: boolean;
+  errorMessage?: string;
+}> {
   try {
     const supabase = await createClient();
     const { data, error } = await supabase
@@ -19,13 +23,17 @@ async function getMembers(): Promise<{ members: Member[]; configured: boolean }>
       .order("sort_order", { ascending: true });
     if (error) throw error;
     return { members: data ?? [], configured: true };
-  } catch {
-    return { members: [], configured: false };
+  } catch (err) {
+    return {
+      members: [],
+      configured: false,
+      errorMessage: err instanceof Error ? err.message : String(err),
+    };
   }
 }
 
 export default async function AdminLeadershipPage() {
-  const { members, configured } = await getMembers();
+  const { members, configured, errorMessage } = await getMembers();
 
   return (
     <div>
@@ -40,12 +48,19 @@ export default async function AdminLeadershipPage() {
       </div>
 
       {!configured && (
-        <p className="mt-6 rounded-sm border border-gold/40 bg-gold/10 p-4 text-sm text-ink/70">
-          Supabase isn&rsquo;t connected yet, so this list is empty. Once the
-          project is created and the migrations are applied, members managed
-          here will replace the placeholder leadership page on the public
-          site.
-        </p>
+        <div className="mt-6 rounded-sm border border-gold/40 bg-gold/10 p-4 text-sm text-ink/70">
+          <p>
+            Supabase isn&rsquo;t connected yet, so this list is empty. Once the
+            project is created and the migrations are applied, members managed
+            here will replace the placeholder leadership page on the public
+            site.
+          </p>
+          {errorMessage && (
+            <p className="mt-2 font-mono text-xs text-ink/50">
+              Details: {errorMessage}
+            </p>
+          )}
+        </div>
       )}
 
       {configured && members.length === 0 && (
