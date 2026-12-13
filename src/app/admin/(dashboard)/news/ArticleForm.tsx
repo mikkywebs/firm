@@ -6,6 +6,7 @@ import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
 import { slugify } from "@/lib/slugify";
 import { toLocalInputValue } from "@/lib/datetime-local";
+import { categories } from "@/lib/categories";
 
 type Article = {
   id: string;
@@ -24,8 +25,6 @@ type Article = {
   focus_keyword: string | null;
   secondary_keywords: string | null;
 };
-
-const CATEGORIES = ["Announcement", "News", "Research Commentary", "Press Release"];
 
 /** Live character count under a field, with a colour cue once it runs past the recommended length. */
 function CharCount({ length, recommended }: { length: number; recommended: number }) {
@@ -173,18 +172,19 @@ export default function ArticleForm({ article }: { article?: Article }) {
           <label className="text-sm text-ink/70" htmlFor="category">
             Category
           </label>
-          <input
+          <select
             id="category"
             name="category"
-            list="category-options"
             defaultValue={article?.category ?? ""}
-            className="mt-1 w-full rounded-sm border border-gold/40 px-3 py-2 text-sm focus:border-burgundy focus:outline-none"
-          />
-          <datalist id="category-options">
-            {CATEGORIES.map((c) => (
-              <option key={c} value={c} />
+            className="mt-1 w-full rounded-sm border border-gold/40 bg-white px-3 py-2 text-sm focus:border-burgundy focus:outline-none"
+          >
+            <option value="">— Select a category —</option>
+            {categories.map((c) => (
+              <option key={c.slug} value={c.slug}>
+                {c.name}
+              </option>
             ))}
-          </datalist>
+          </select>
         </div>
       </div>
 

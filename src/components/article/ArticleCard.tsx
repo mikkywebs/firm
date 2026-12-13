@@ -1,9 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import { readingTime } from "@/lib/reading-time";
+import { getCategoryBySlug } from "@/lib/categories";
 import type { ArticleSummary } from "@/lib/news-data";
 
 export default function ArticleCard({ article }: { article: ArticleSummary }) {
+  const category = getCategoryBySlug(article.category);
+
   return (
     <Link
       href={`/news/${article.slug}`}
@@ -24,9 +27,9 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
         )}
       </div>
       <div className="flex flex-1 flex-col p-5">
-        {article.category && (
+        {category && (
           <span className="text-xs font-semibold uppercase tracking-wider text-burgundy">
-            {article.category}
+            {category.name}
           </span>
         )}
         <p className="font-display mt-2 text-lg leading-snug text-ink transition group-hover:text-burgundy">

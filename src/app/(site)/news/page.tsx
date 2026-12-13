@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { org } from "@/lib/content";
+import { getCategoryBySlug } from "@/lib/categories";
 import { getPublishedArticles } from "@/lib/news-data";
 import { readingTime } from "@/lib/reading-time";
 import ArticleCard from "@/components/article/ArticleCard";
@@ -11,18 +12,15 @@ export const metadata: Metadata = {
   title: `News & Blog — ${org.shortName}`,
 };
 
-export default async function NewsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string }>;
-}) {
-  const { category } = await searchParams;
+export default async function NewsPage() {
   const articles = await getPublishedArticles();
-  const categories = Array.from(
+  const activeCategories = Array.from(
     new Set(articles.map((a) => a.category).filter((c): c is string => Boolean(c))),
-  );
-  const filtered = category ? articles.filter((a) => a.category === category) : articles;
-  const [featured, ...rest] = filtered;
+  )
+    .map((slug) => getCategoryBySlug(slug))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c));
+  const [featured, ...rest] = articles;
+  const featuredCategory = featured ? getCategoryBySlug(featured.category) : undefined;
 
   return (
     <>
@@ -47,29 +45,15 @@ export default async function NewsPage({
           </p>
         ) : (
           <>
-            {categories.length > 1 && (
+            {activeCategories.length > 1 && (
               <div className="mb-10 flex flex-wrap items-center gap-2">
-                <Link
-                  href="/news"
-                  className={`rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-wide transition ${
-                    !category
-                      ? "border-burgundy bg-burgundy text-ivory"
-                      : "border-gold/40 text-ink/70 hover:border-burgundy hover:text-burgundy"
-                  }`}
-                >
-                  All
-                </Link>
-                {categories.map((c) => (
+                {activeCategories.map((c) => (
                   <Link
-                    key={c}
-                    href={`/news?category=${encodeURIComponent(c)}`}
-                    className={`rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-wide transition ${
-                      category === c
-                        ? "border-burgundy bg-burgundy text-ivory"
-                        : "border-gold/40 text-ink/70 hover:border-burgundy hover:text-burgundy"
-                    }`}
+                    key={c.slug}
+                    href={`/category/${c.slug}`}
+                    className="rounded-full border border-gold/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-ink/70 transition hover:border-burgundy hover:text-burgundy"
                   >
-                    {c}
+                    {c.name}
                   </Link>
                 ))}
               </div>
@@ -96,9 +80,9 @@ export default async function NewsPage({
                     )}
                   </div>
                   <div className="flex flex-col justify-center p-6 sm:p-8">
-                    {featured.category && (
+                    {featuredCategory && (
                       <span className="text-xs font-semibold uppercase tracking-wider text-burgundy">
-                        {featured.category}
+                        {featuredCategory.name}
                       </span>
                     )}
                     <p className="font-display mt-3 text-2xl leading-snug text-ink group-hover:text-burgundy sm:text-3xl">

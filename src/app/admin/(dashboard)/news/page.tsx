@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { describeError } from "@/lib/describe-error";
+import { getCategoryBySlug } from "@/lib/categories";
 
 type ArticleRow = {
   id: string;
@@ -66,7 +67,7 @@ export default async function AdminNewsPage() {
             <div>
               <p className="text-sm text-ink">{a.title}</p>
               <p className="text-xs text-ink/50">
-                {a.category ?? "Uncategorized"}
+                {getCategoryBySlug(a.category)?.name ?? "Uncategorized"}
                 {a.published_at
                   ? ` · ${new Date(a.published_at).toLocaleDateString(undefined, {
                       dateStyle: "medium",

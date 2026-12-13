@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { org } from "@/lib/content";
+import { getCategoryBySlug } from "@/lib/categories";
 import { getArticleBySlug, getRelatedArticles } from "@/lib/news-data";
 import { readingTime } from "@/lib/reading-time";
 import SocialShareButtons from "@/components/article/SocialShareButtons";
@@ -47,6 +48,7 @@ export default async function ArticlePage({
   if (!article) notFound();
 
   const related = await getRelatedArticles(article.id, article.category);
+  const category = getCategoryBySlug(article.category);
   const minutes = readingTime(article.content);
   const paragraphs = article.content.split(/\n{2,}/).filter((p) => p.trim());
   const tags = (article.tags ?? "")
@@ -62,10 +64,13 @@ export default async function ArticlePage({
 
       <Reveal className="mt-6">
         <div className="flex flex-wrap items-center gap-3">
-          {article.category && (
-            <span className="rounded-full bg-burgundy px-3 py-1 text-xs font-semibold uppercase tracking-wider text-ivory">
-              {article.category}
-            </span>
+          {category && (
+            <Link
+              href={`/category/${category.slug}`}
+              className="rounded-full bg-burgundy px-3 py-1 text-xs font-semibold uppercase tracking-wider text-ivory transition hover:bg-burgundy-deep"
+            >
+              {category.name}
+            </Link>
           )}
           <span className="text-xs font-medium text-ink/50">{minutes} min read</span>
         </div>
