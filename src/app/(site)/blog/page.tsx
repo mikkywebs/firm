@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { org } from "@/lib/content";
 import { getCategoryBySlug } from "@/lib/categories";
 import { getPublishedArticles } from "@/lib/news-data";
@@ -8,11 +9,31 @@ import { readingTime } from "@/lib/reading-time";
 import ArticleCard from "@/components/article/ArticleCard";
 import Reveal from "@/components/Reveal";
 
-export const metadata: Metadata = {
-  title: `Blog — ${org.shortName}`,
-};
+// One featured post plus a 3-up grid per page.
+const PAGE_SIZE = 4;
 
-export default async function NewsPage() {
+function pageHref(page: number) {
+  return page <= 1 ? "/blog" : `/blog?page=${page}`;
+}
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}): Promise<Metadata> {
+  const { page } = await searchParams;
+  const pageNum = Number(page) || 1;
+  return {
+    title:
+      pageNum > 1 ? `Blog — Page ${pageNum} — ${org.shortName}` : `Blog — ${org.shortName}`,
+  };
+}
+
+export default async function NewsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
   const articles = await getPublishedArticles();
   const activeCategories = Array.from(
     new Set(
@@ -21,7 +42,13 @@ export default async function NewsPage() {
   )
     .map((slug) => getCategoryBySlug(slug))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
-  const [featured, ...rest] = articles;
+
+  const totalPages = Math.max(1, Math.ceil(articles.length / PAGE_SIZE));
+  const { page: pageParam } = await searchParams;
+  const page = Math.min(Math.max(Number(pageParam) || 1, 1), totalPages);
+  const pageArticles = articles.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+  const [featured, ...rest] = pageArticles;
   const featuredCategory = featured
     ? getCategoryBySlug(featured.category)
     : undefined;
@@ -136,6 +163,36 @@ export default async function NewsPage() {
                   </Reveal>
                 ))}
               </div>
+
+              {totalPages > 1 && (
+                <div className="mt-14 flex items-center justify-between">
+                  {page > 1 ? (
+                    <Link
+                      href={pageHref(page - 1)}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 px-4 py-2 text-sm font-semibold text-burgundy transition hover:bg-gold/10"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                      Previous
+                    </Link>
+                  ) : (
+                    <span />
+                  )}
+                  <p className="text-xs text-ink/50">
+                    Page {page} of {totalPages}
+                  </p>
+                  {page < totalPages ? (
+                    <Link
+                      href={pageHref(page + 1)}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 px-4 py-2 text-sm font-semibold text-burgundy transition hover:bg-gold/10"
+                    >
+                      Next
+                      <ChevronRight className="h-4 w-4" />
+                    </Link>
+                  ) : (
+                    <span />
+                  )}
+                </div>
+              )}
             </>
           )}
         </div>
