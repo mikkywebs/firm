@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { leadership as fallbackLeadership, type LeadershipMember } from "@/lib/content";
 
 export type Member = {
+  id: string | null;
   slug: string;
   name: string;
   position: string;
@@ -10,7 +11,14 @@ export type Member = {
 };
 
 function fromFallback(m: LeadershipMember): Member {
-  return { slug: m.slug, name: m.name, position: m.position, bio: m.bio ?? null, photo_url: null };
+  return {
+    id: null,
+    slug: m.slug,
+    name: m.name,
+    position: m.position,
+    bio: m.bio ?? null,
+    photo_url: null,
+  };
 }
 
 async function fetchLeadership(): Promise<Member[]> {
@@ -18,7 +26,7 @@ async function fetchLeadership(): Promise<Member[]> {
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("leadership")
-      .select("slug, name, position, bio, photo_url")
+      .select("id, slug, name, position, bio, photo_url")
       .eq("published", true)
       .order("sort_order", { ascending: true });
     if (error || !data || data.length === 0) throw error ?? new Error("empty");

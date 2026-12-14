@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
 import { org, featuredBook, pressLinks } from "@/lib/content";
 import { createClient } from "@/lib/supabase/server";
+import { isAdminAuthenticated } from "@/lib/supabase/is-admin";
+import EditLink from "@/components/admin/EditLink";
 
 export const metadata: Metadata = {
   title: `Research & Publications — ${org.shortName}`,
@@ -33,6 +35,7 @@ async function getPublications(): Promise<Publication[]> {
 
 export default async function ResearchPage() {
   const publications = await getPublications();
+  const isAdmin = await isAdminAuthenticated();
 
   return (
     <>
@@ -91,7 +94,10 @@ export default async function ResearchPage() {
             <ul className="mt-8 space-y-6">
               {publications.map((p) => (
                 <li key={p.id} className="border-b border-gold/20 pb-6">
-                  <p className="font-display text-lg text-ink">{p.title}</p>
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="font-display text-lg text-ink">{p.title}</p>
+                    {isAdmin && <EditLink href={`/admin/publications/${p.id}`} />}
+                  </div>
                   <p className="text-sm text-burgundy">
                     {[p.author, p.year].filter(Boolean).join(", ")}
                   </p>

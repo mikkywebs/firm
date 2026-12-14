@@ -15,6 +15,7 @@ import { isAdminAuthenticated } from "@/lib/supabase/is-admin";
 import SocialShareButtons from "@/components/article/SocialShareButtons";
 import RelatedArticles from "@/components/article/RelatedArticles";
 import TableOfContents from "@/components/article/TableOfContents";
+import EditLink from "@/components/admin/EditLink";
 import Reveal from "@/components/Reveal";
 
 export async function generateMetadata({
@@ -54,10 +55,11 @@ export default async function ArticlePage({
 }) {
   const { slug } = await params;
   const { preview } = await searchParams;
+  const isAdmin = await isAdminAuthenticated();
 
   let article = await getArticleBySlug(slug);
   let isPreview = false;
-  if (!article && preview === "1" && (await isAdminAuthenticated())) {
+  if (!article && preview === "1" && isAdmin) {
     article = await getArticleBySlugForPreview(slug);
     isPreview = true;
   }
@@ -83,9 +85,12 @@ export default async function ArticlePage({
         </div>
       )}
 
-      <Link href="/news" className="text-sm text-burgundy hover:text-plum">
-        ← Back to Blog
-      </Link>
+      <div className="flex items-center justify-between gap-4">
+        <Link href="/news" className="text-sm text-burgundy hover:text-plum">
+          ← Back to Blog
+        </Link>
+        {isAdmin && <EditLink href={`/admin/news/${article.id}`} />}
+      </div>
 
       <Reveal className="mt-6">
         <div className="flex flex-wrap items-center gap-3">

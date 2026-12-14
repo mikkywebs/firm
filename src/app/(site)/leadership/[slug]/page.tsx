@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
 import { org } from "@/lib/content";
 import { getLeadershipBySlug } from "@/lib/leadership-data";
+import { isAdminAuthenticated } from "@/lib/supabase/is-admin";
+import EditLink from "@/components/admin/EditLink";
 
 export async function generateMetadata({
   params,
@@ -34,12 +36,16 @@ export default async function LeadershipProfilePage({
   const { slug } = await params;
   const member = await getLeadershipBySlug(slug);
   if (!member) notFound();
+  const isAdmin = await isAdminAuthenticated();
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-      <Link href="/leadership" className="text-sm text-burgundy hover:text-plum">
-        ← Back to Leadership
-      </Link>
+      <div className="flex items-center justify-between gap-4">
+        <Link href="/leadership" className="text-sm text-burgundy hover:text-plum">
+          ← Back to Leadership
+        </Link>
+        {isAdmin && member.id && <EditLink href={`/admin/leadership/${member.id}`} />}
+      </div>
 
       <Reveal className="mt-8 flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-left sm:gap-8">
         <div className="aspect-square w-40 shrink-0 overflow-hidden rounded-full border-2 border-gold/60 bg-ivory-deep flex items-center justify-center">

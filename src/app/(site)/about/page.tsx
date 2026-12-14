@@ -3,6 +3,8 @@ import { Target, Eye, ListChecks } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { org, corporateInfo } from "@/lib/content";
 import { getAboutContent } from "@/lib/about-content";
+import { isAdminAuthenticated } from "@/lib/supabase/is-admin";
+import EditLink from "@/components/admin/EditLink";
 
 export const metadata: Metadata = {
   title: `About — ${org.shortName}`,
@@ -138,10 +140,14 @@ function ObjectivesPanel({ text }: { text: string }) {
 
 export default async function AboutPage() {
   const { intro, mission, vision, objectives } = await getAboutContent();
+  const isAdmin = await isAdminAuthenticated();
 
   return (
     <>
-      <section className="bg-plum-deep py-16 text-center text-ivory">
+      <section className="relative bg-plum-deep py-16 text-center text-ivory">
+        {isAdmin && (
+          <EditLink href="/admin/about" className="absolute right-4 top-4" />
+        )}
         <h1 className="font-display text-3xl sm:text-4xl">About FIRM</h1>
         <div className="gold-rule mx-auto mt-4 w-40" />
       </section>

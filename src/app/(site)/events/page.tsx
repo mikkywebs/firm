@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
 import { org } from "@/lib/content";
 import { createClient } from "@/lib/supabase/server";
+import { isAdminAuthenticated } from "@/lib/supabase/is-admin";
+import EditLink from "@/components/admin/EditLink";
 
 export const metadata: Metadata = {
   title: `Events — ${org.shortName}`,
@@ -31,6 +33,7 @@ async function getEvents(): Promise<EventRow[]> {
 
 export default async function EventsPage() {
   const events = await getEvents();
+  const isAdmin = await isAdminAuthenticated();
   const now = new Date();
   const upcoming = events.filter((e) => new Date(e.starts_at) >= now);
   const past = events.filter((e) => new Date(e.starts_at) < now);
@@ -57,11 +60,14 @@ export default async function EventsPage() {
           <ul className="mt-8 space-y-6">
             {upcoming.map((e) => (
               <li key={e.id} className="border-b border-gold/20 pb-6">
-                <p className="text-sm text-burgundy">
-                  {new Date(e.starts_at).toLocaleDateString(undefined, {
-                    dateStyle: "long",
-                  })}
-                </p>
+                <div className="flex items-start justify-between gap-4">
+                  <p className="text-sm text-burgundy">
+                    {new Date(e.starts_at).toLocaleDateString(undefined, {
+                      dateStyle: "long",
+                    })}
+                  </p>
+                  {isAdmin && <EditLink href={`/admin/events/${e.id}`} />}
+                </div>
                 <p className="font-display mt-1 text-xl text-ink">{e.title}</p>
                 {e.location && <p className="text-sm text-ink/60">{e.location}</p>}
                 {e.description && (
@@ -79,11 +85,14 @@ export default async function EventsPage() {
             <ul className="mt-8 space-y-6">
               {past.map((e) => (
                 <li key={e.id} className="border-b border-gold/20 pb-6 opacity-70">
-                  <p className="text-sm text-burgundy">
-                    {new Date(e.starts_at).toLocaleDateString(undefined, {
-                      dateStyle: "long",
-                    })}
-                  </p>
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="text-sm text-burgundy">
+                      {new Date(e.starts_at).toLocaleDateString(undefined, {
+                        dateStyle: "long",
+                      })}
+                    </p>
+                    {isAdmin && <EditLink href={`/admin/events/${e.id}`} />}
+                  </div>
                   <p className="font-display mt-1 text-xl text-ink">{e.title}</p>
                   {e.location && <p className="text-sm text-ink/60">{e.location}</p>}
                 </li>
