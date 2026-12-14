@@ -135,5 +135,6 @@ export const allNav: NavItem[] = [
   { href: "/research", label: "Research & Publications" },
   { href: "/events", label: "Events" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];

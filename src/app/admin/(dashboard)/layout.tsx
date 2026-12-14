@@ -13,6 +13,7 @@ const sections = [
   { href: "/admin/publications", label: "Publications" },
   { href: "/admin/events", label: "Events" },
   { href: "/admin/gallery", label: "Gallery" },
+  { href: "/admin/faq", label: "FAQ" },
   { href: "/admin/contact-messages", label: "Contact Messages" },
   { href: "/admin/about", label: "Homepage & About" },
 ];

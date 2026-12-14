@@ -4,12 +4,14 @@ export type SectionVisibility = {
   hasNews: boolean;
   hasEvents: boolean;
   hasGallery: boolean;
+  hasFaq: boolean;
 };
 
 const empty: SectionVisibility = {
   hasNews: false,
   hasEvents: false,
   hasGallery: false,
+  hasFaq: false,
 };
 
 /**
@@ -21,16 +23,18 @@ export async function getSectionVisibility(): Promise<SectionVisibility> {
   try {
     const supabase = await createClient();
 
-    const [articles, events, albums] = await Promise.all([
+    const [articles, events, albums, faqs] = await Promise.all([
       supabase.from("articles").select("id", { count: "exact", head: true }).eq("published", true),
       supabase.from("events").select("id", { count: "exact", head: true }).eq("published", true),
       supabase.from("gallery_albums").select("id", { count: "exact", head: true }).eq("published", true),
+      supabase.from("faqs").select("id", { count: "exact", head: true }).eq("published", true),
     ]);
 
     return {
       hasNews: (articles.count ?? 0) > 0,
       hasEvents: (events.count ?? 0) > 0,
       hasGallery: (albums.count ?? 0) > 0,
+      hasFaq: (faqs.count ?? 0) > 0,
     };
   } catch {
     return empty;

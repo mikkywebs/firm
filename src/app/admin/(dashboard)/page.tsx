@@ -6,6 +6,7 @@ const cards = [
   { href: "/admin/publications", label: "Publications", desc: "Coming next phase" },
   { href: "/admin/events", label: "Events", desc: "Coming next phase" },
   { href: "/admin/gallery", label: "Gallery", desc: "Coming next phase" },
+  { href: "/admin/faq", label: "FAQ", desc: "Add, edit and reorder frequently asked questions" },
   { href: "/admin/contact-messages", label: "Contact Messages", desc: "View enquiries submitted on the site" },
   { href: "/admin/about", label: "Homepage & About", desc: "Coming next phase" },
 ];
