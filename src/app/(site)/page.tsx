@@ -3,8 +3,10 @@ import Image from "next/image";
 import Logo from "@/components/Logo";
 import Reveal from "@/components/Reveal";
 import QuoteSlideshow from "@/components/QuoteSlideshow";
+import ArticleCard from "@/components/article/ArticleCard";
 import { org, featuredBook } from "@/lib/content";
 import { getPublishedLeadership } from "@/lib/leadership-data";
+import { getPublishedArticles } from "@/lib/news-data";
 import { getSectionVisibility } from "@/lib/section-visibility";
 
 function initials(name: string) {
@@ -20,6 +22,7 @@ export default async function Home() {
   const members = await getPublishedLeadership();
   const president = members.find((m) => m.slug === "onwubiko-agozino") ?? members[0];
   const { hasNews, hasEvents, hasGallery } = await getSectionVisibility();
+  const recentArticles = hasNews ? (await getPublishedArticles()).slice(0, 3) : [];
 
   return (
     <>
@@ -119,6 +122,28 @@ export default async function Home() {
         </section>
       )}
 
+      {/* Blog — three most recent posts, hidden until at least one is published */}
+      {recentArticles.length > 0 && (
+        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <Reveal>
+            <div className="flex items-end justify-between">
+              <h2 className="font-display text-2xl text-ink">From the Blog</h2>
+              <Link href="/blog" className="text-sm text-burgundy hover:text-plum">
+                View all →
+              </Link>
+            </div>
+            <div className="gold-rule mt-4" />
+          </Reveal>
+          <div className="mt-10 grid gap-8 sm:grid-cols-3">
+            {recentArticles.map((article, i) => (
+              <Reveal key={article.id} delay={i * 0.08}>
+                <ArticleCard article={article} />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Leadership highlights — hidden entirely until at least one member has a photo */}
       {members.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
@@ -162,23 +187,11 @@ export default async function Home() {
         </section>
       )}
 
-      {/* Blog & Publications — the Blog column only appears once an
-          article is published; the Featured Book always shows since
-          that's real, supplied content. */}
+      {/* Featured Book — the Blog now has its own dedicated section higher
+          up the page, so this is just the book. */}
       <section className="bg-ivory-deep">
         <Reveal className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <div className={hasNews ? "grid gap-12 sm:grid-cols-2" : "mx-auto max-w-md"}>
-            {hasNews && (
-              <div>
-                <h2 className="font-display text-2xl text-ink">Latest from the Blog</h2>
-                <div className="gold-rule mt-4" />
-                <p className="mt-6 text-sm text-ink/60">
-                  <Link href="/blog" className="text-burgundy hover:text-plum">
-                    Read the latest from FIRM →
-                  </Link>
-                </p>
-              </div>
-            )}
+          <div className="mx-auto max-w-md">
             <div className="rounded-sm border border-gold/30 bg-plum-deep p-8 text-ivory">
               <h3 className="font-display text-sm uppercase tracking-[0.2em] text-gold-light">
                 Featured Book
