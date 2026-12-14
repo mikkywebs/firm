@@ -6,6 +6,7 @@ import { getFeatureBySlug } from "@/lib/editorial-features";
 
 type ArticleRow = {
   id: string;
+  slug: string;
   title: string;
   category: string | null;
   editorial_feature: string | null;
@@ -30,7 +31,7 @@ async function getArticles(): Promise<{
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("articles")
-      .select("id, title, category, editorial_feature, published, published_at")
+      .select("id, slug, title, category, editorial_feature, published, published_at")
       .order("created_at", { ascending: false });
     if (error) throw error;
     return { items: data ?? [], configured: true };
@@ -69,13 +70,9 @@ export default async function AdminNewsPage() {
 
       <div className="mt-6 divide-y divide-gold/20 border-y border-gold/20">
         {items.map((a) => (
-          <Link
-            key={a.id}
-            href={`/admin/news/${a.id}`}
-            className="flex items-center justify-between py-3 hover:bg-white"
-          >
-            <div>
-              <p className="text-sm text-ink">{a.title}</p>
+          <div key={a.id} className="flex items-center justify-between gap-3 py-3 hover:bg-white">
+            <Link href={`/admin/news/${a.id}`} className="min-w-0 flex-1">
+              <p className="truncate text-sm text-ink">{a.title}</p>
               <p className="text-xs text-ink/50">
                 {getCategoryBySlug(a.category)?.name ?? "Uncategorized"}
                 {getFeatureBySlug(a.editorial_feature) && (
@@ -87,9 +84,19 @@ export default async function AdminNewsPage() {
                     })}`
                   : ""}
               </p>
+            </Link>
+            <div className="flex flex-none items-center gap-4">
+              <Link
+                href={`/news/${a.slug}?preview=1`}
+                target="_blank"
+                rel="noopener"
+                className="text-xs text-burgundy hover:text-plum"
+              >
+                View ↗
+              </Link>
+              <span className={`text-xs ${statusOf(a).className}`}>{statusOf(a).label}</span>
             </div>
-            <span className={`text-xs ${statusOf(a).className}`}>{statusOf(a).label}</span>
-          </Link>
+          </div>
         ))}
       </div>
     </div>

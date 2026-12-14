@@ -6,6 +6,7 @@ export type ArticleSummary = {
   title: string;
   excerpt: string | null;
   author: string | null;
+  published: boolean;
   published_at: string | null;
   featured_image_url: string | null;
   category: string | null;
@@ -21,7 +22,7 @@ export type ArticleSummary = {
 export type Article = ArticleSummary;
 
 const FIELDS =
-  "id, slug, title, excerpt, content, author, category, editorial_feature, featured_image_url, published_at, seo_title, seo_description, tags, focus_keyword, secondary_keywords";
+  "id, slug, title, excerpt, content, author, category, editorial_feature, featured_image_url, published, published_at, seo_title, seo_description, tags, focus_keyword, secondary_keywords";
 
 /**
  * A post counts as live once it's marked published AND its publish date
@@ -60,6 +61,22 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
       .eq("published", true)
       .or(liveFilter())
       .single();
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Fetches a post by slug regardless of published/scheduled state —
+ * for the admin "View" link only. The caller must have already
+ * confirmed the request comes from a signed-in admin; this function
+ * does no auth check of its own.
+ */
+export async function getArticleBySlugForPreview(slug: string): Promise<Article | null> {
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase.from("articles").select(FIELDS).eq("slug", slug).single();
     return data;
   } catch {
     return null;

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { slugify } from "@/lib/slugify";
 import { toLocalInputValue } from "@/lib/datetime-local";
@@ -123,6 +124,17 @@ export default function ArticleForm({ article }: { article?: Article }) {
 
   return (
     <form onSubmit={handleSubmit} className="max-w-2xl space-y-5">
+      {article && (
+        <Link
+          href={`/news/${article.slug}?preview=1`}
+          target="_blank"
+          rel="noopener"
+          className="inline-block text-sm text-burgundy hover:text-plum"
+        >
+          View / preview this post ↗
+        </Link>
+      )}
+
       <div className="flex items-center gap-4">
         {imageUrl ? (
           <Image
@@ -239,7 +251,16 @@ export default function ArticleForm({ article }: { article?: Article }) {
         <label className="text-sm text-ink/70" htmlFor="content">
           Content
         </label>
-        <p className="mt-1 text-xs text-ink/50">Leave a blank line between paragraphs.</p>
+        <p className="mt-1 text-xs text-ink/50">
+          Leave a blank line between paragraphs. Markdown is supported:{" "}
+          <code className="rounded-sm bg-ivory-deep px-1">## Heading</code>,{" "}
+          <code className="rounded-sm bg-ivory-deep px-1">### Subheading</code> (headings
+          automatically build the Table of Contents),{" "}
+          <code className="rounded-sm bg-ivory-deep px-1">- item</code> for bullet lists,{" "}
+          <code className="rounded-sm bg-ivory-deep px-1">**bold**</code>, and{" "}
+          <code className="rounded-sm bg-ivory-deep px-1">[text](url)</code> for links. Don&rsquo;t
+          put a backslash before any of these symbols.
+        </p>
         <textarea
           id="content"
           name="content"

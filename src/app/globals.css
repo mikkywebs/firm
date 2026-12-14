@@ -61,6 +61,102 @@ body {
   margin-top: 1.4em;
 }
 
+/* Markdown article body: headings, lists, links etc. rendered by
+   react-markdown have no default styling, so give them the site's
+   institutional look here instead of per-component overrides. */
+.prose-firm h2,
+.prose-firm h3,
+.prose-firm h4 {
+  font-family: var(--font-display), Georgia, serif;
+  color: var(--color-plum);
+  scroll-margin-top: 6.5rem;
+}
+
+.prose-firm h2 {
+  margin-top: 2em;
+  font-size: 1.5em;
+  line-height: 1.3;
+}
+
+.prose-firm h3 {
+  margin-top: 1.75em;
+  font-size: 1.25em;
+  line-height: 1.35;
+}
+
+.prose-firm h4 {
+  margin-top: 1.5em;
+  font-size: 1.1em;
+}
+
+.prose-firm > *:first-child {
+  margin-top: 0;
+}
+
+.prose-firm ul,
+.prose-firm ol {
+  margin-top: 1.4em;
+  padding-left: 1.4em;
+}
+
+.prose-firm ul {
+  list-style: disc;
+}
+
+.prose-firm ol {
+  list-style: decimal;
+}
+
+.prose-firm li + li {
+  margin-top: 0.5em;
+}
+
+.prose-firm li > ul,
+.prose-firm li > ol {
+  margin-top: 0.5em;
+}
+
+.prose-firm a {
+  color: var(--color-burgundy);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-firm a:hover {
+  color: var(--color-plum);
+}
+
+.prose-firm strong {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.prose-firm blockquote {
+  margin-top: 1.4em;
+  border-left: 3px solid var(--color-gold);
+  padding-left: 1.2em;
+  color: color-mix(in srgb, var(--color-ink) 70%, transparent);
+  font-style: italic;
+}
+
+.prose-firm hr {
+  margin: 2.5em 0;
+  border: none;
+  border-top: 1px solid color-mix(in srgb, var(--color-gold) 40%, transparent);
+}
+
+.prose-firm code {
+  background: var(--color-ivory-deep);
+  border-radius: 0.2em;
+  padding: 0.15em 0.4em;
+  font-size: 0.9em;
+}
+
+.prose-firm img {
+  margin-top: 1.4em;
+  border-radius: 0.2em;
+}
+
 /* Thin gold rule, used as a recurring institutional motif */
 .gold-rule {
   height: 1px;

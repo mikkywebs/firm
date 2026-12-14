@@ -2,13 +2,19 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import rehypeSlug from "rehype-slug";
 import { org } from "@/lib/content";
 import { getCategoryBySlug } from "@/lib/categories";
 import { getFeatureBySlug } from "@/lib/editorial-features";
-import { getArticleBySlug, getRelatedArticles } from "@/lib/news-data";
+import { getArticleBySlug, getArticleBySlugForPreview, getRelatedArticles } from "@/lib/news-data";
 import { readingTime } from "@/lib/reading-time";
+import { extractToc } from "@/lib/toc";
+import { isAdminAuthenticated } from "@/lib/supabase/is-admin";
 import SocialShareButtons from "@/components/article/SocialShareButtons";
 import RelatedArticles from "@/components/article/RelatedArticles";
+import TableOfContents from "@/components/article/TableOfContents";
 import Reveal from "@/components/Reveal";
 
 export async function generateMetadata({
@@ -41,18 +47,27 @@ export async function generateMetadata({
 
 export default async function ArticlePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ preview?: string }>;
 }) {
   const { slug } = await params;
-  const article = await getArticleBySlug(slug);
+  const { preview } = await searchParams;
+
+  let article = await getArticleBySlug(slug);
+  let isPreview = false;
+  if (!article && preview === "1" && (await isAdminAuthenticated())) {
+    article = await getArticleBySlugForPreview(slug);
+    isPreview = true;
+  }
   if (!article) notFound();
 
   const related = await getRelatedArticles(article.id, article.category);
   const category = getCategoryBySlug(article.category);
   const feature = getFeatureBySlug(article.editorial_feature);
   const minutes = readingTime(article.content);
-  const paragraphs = article.content.split(/\n{2,}/).filter((p) => p.trim());
+  const toc = extractToc(article.content);
   const tags = (article.tags ?? "")
     .split(",")
     .map((t) => t.trim())
@@ -60,6 +75,14 @@ export default async function ArticlePage({
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+      {isPreview && (
+        <div className="mb-6 rounded-sm border border-gold/50 bg-gold/10 px-4 py-3 text-sm text-ink/80">
+          <strong className="text-burgundy">Preview</strong> &mdash; this post is{" "}
+          {article.published ? "scheduled and not yet" : "a draft and not"} visible to the
+          public. Only you can see this page.
+        </div>
+      )}
+
       <Link href="/news" className="text-sm text-burgundy hover:text-plum">
         ← Back to News & Blog
       </Link>
@@ -120,12 +143,12 @@ export default async function ArticlePage({
         </Reveal>
       )}
 
+      <TableOfContents items={toc} />
+
       <Reveal className="prose-firm mt-10 text-ink/90">
-        {paragraphs.map((p, i) => (
-          <p key={i} className={i > 0 ? "mt-6" : ""}>
-            {p}
-          </p>
-        ))}
+        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSlug]}>
+          {article.content}
+        </ReactMarkdown>
       </Reveal>
 
       {tags.length > 0 && (
