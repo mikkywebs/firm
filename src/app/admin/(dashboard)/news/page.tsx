@@ -13,6 +13,14 @@ type ArticleRow = {
   published_at: string | null;
 };
 
+function statusOf(a: ArticleRow): { label: string; className: string } {
+  if (!a.published) return { label: "Draft", className: "text-ink/40" };
+  if (a.published_at && new Date(a.published_at).getTime() > Date.now()) {
+    return { label: "Scheduled", className: "text-gold" };
+  }
+  return { label: "Published", className: "text-burgundy" };
+}
+
 async function getArticles(): Promise<{
   items: ArticleRow[];
   configured: boolean;
@@ -80,9 +88,7 @@ export default async function AdminNewsPage() {
                   : ""}
               </p>
             </div>
-            <span className={`text-xs ${a.published ? "text-burgundy" : "text-ink/40"}`}>
-              {a.published ? "Published" : "Draft"}
-            </span>
+            <span className={`text-xs ${statusOf(a).className}`}>{statusOf(a).label}</span>
           </Link>
         ))}
       </div>

@@ -23,6 +23,18 @@ export type Article = ArticleSummary;
 const FIELDS =
   "id, slug, title, excerpt, content, author, category, editorial_feature, featured_image_url, published_at, seo_title, seo_description, tags, focus_keyword, secondary_keywords";
 
+/**
+ * A post counts as live once it's marked published AND its publish date
+ * has arrived (or has none set). This is what makes scheduling work: an
+ * admin can flip "Published" on with a future date and the post simply
+ * stays invisible until that moment passes, with nothing further to do.
+ * Rows with no published_at (older posts saved before this existed)
+ * still show, via the OR.
+ */
+function liveFilter(): string {
+  return `published_at.is.null,published_at.lte.${new Date().toISOString()}`;
+}
+
 export async function getPublishedArticles(): Promise<ArticleSummary[]> {
   try {
     const supabase = await createClient();
@@ -30,6 +42,7 @@ export async function getPublishedArticles(): Promise<ArticleSummary[]> {
       .from("articles")
       .select(FIELDS)
       .eq("published", true)
+      .or(liveFilter())
       .order("published_at", { ascending: false });
     return data ?? [];
   } catch {
@@ -45,6 +58,7 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
       .select(FIELDS)
       .eq("slug", slug)
       .eq("published", true)
+      .or(liveFilter())
       .single();
     return data;
   } catch {
@@ -64,6 +78,7 @@ export async function getRelatedArticles(
       .from("articles")
       .select(FIELDS)
       .eq("published", true)
+      .or(liveFilter())
       .neq("id", currentId)
       .order("published_at", { ascending: false })
       .limit(limit);
@@ -77,6 +92,7 @@ export async function getRelatedArticles(
       .from("articles")
       .select(FIELDS)
       .eq("published", true)
+      .or(liveFilter())
       .neq("id", currentId)
       .order("published_at", { ascending: false })
       .limit(limit);

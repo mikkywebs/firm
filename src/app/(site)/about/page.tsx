@@ -148,7 +148,7 @@ export default async function AboutPage() {
 
       <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
         <Reveal>
-          <p className="prose-firm font-display text-xl text-ink">{intro}</p>
+          <p className="prose-firm font-display text-center text-xl text-ink">{intro}</p>
         </Reveal>
       </section>
 

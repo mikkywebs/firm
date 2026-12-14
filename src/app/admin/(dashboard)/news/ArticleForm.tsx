@@ -346,11 +346,16 @@ export default function ArticleForm({ article }: { article?: Article }) {
             defaultValue={toLocalInputValue(article?.published_at)}
             className="mt-1 w-full rounded-sm border border-gold/40 px-3 py-2 text-sm focus:border-burgundy focus:outline-none"
           />
-          <p className="mt-1 text-xs text-ink/50">Leave blank to use the moment you publish.</p>
+          <p className="mt-1 text-xs text-ink/50">
+            Leave blank to use the moment you publish. Set a future date and time to
+            schedule this post &mdash; with &ldquo;Published&rdquo; checked, it stays
+            hidden from the public site until then and appears automatically, no
+            further action needed.
+          </p>
         </div>
         <label className="mt-6 flex items-center gap-2 text-sm text-ink/70">
           <input type="checkbox" name="published" defaultChecked={article?.published ?? false} />
-          Published on public site
+          Published (or scheduled, if the date above is in the future)
         </label>
       </div>
 
