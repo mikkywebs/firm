@@ -19,6 +19,8 @@ export const org = {
 // override this at any time, and a saved admin edit always takes
 // precedence over these defaults.
 export const aboutContent = {
+  intro:
+    "FIRM — the Fair Indigenous Reparations Mandate — was founded to research, document and advocate for reparative justice on behalf of Indigenous peoples harmed by war, slavery, colonialism, neocolonialism and internal colonialism. Our work begins with an honest historical record: gathering evidence, testimony and scholarship that establishes what happened, to whom, and at what cost. From that record, we build the case for reparative action — not acknowledgment alone, but the restoration of what was taken from affected communities, and genuine accountability from the institutions responsible. We pursue this through research, publication and public advocacy, working toward a future in which this history is fully documented, publicly acknowledged, and meaningfully repaired.",
   mission:
     "FIRM: Fair Indigenous Reparations Mandate exists to research, document, and advocate for reparative justice on behalf of Indigenous peoples harmed by war, slavery, colonialism, neocolonialism, and internal colonialism.",
   vision:

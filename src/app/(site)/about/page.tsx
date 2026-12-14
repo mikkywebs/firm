@@ -137,7 +137,7 @@ function ObjectivesPanel({ text }: { text: string }) {
 }
 
 export default async function AboutPage() {
-  const { mission, vision, objectives } = await getAboutContent();
+  const { intro, mission, vision, objectives } = await getAboutContent();
 
   return (
     <>
@@ -148,9 +148,7 @@ export default async function AboutPage() {
 
       <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
         <Reveal>
-          <p className="prose-firm font-display text-xl text-ink">
-            {org.description}
-          </p>
+          <p className="prose-firm font-display text-xl text-ink">{intro}</p>
         </Reveal>
       </section>
 

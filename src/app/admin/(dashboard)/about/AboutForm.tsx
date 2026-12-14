@@ -4,12 +4,13 @@ import { useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 type Props = {
+  intro: string;
   mission: string;
   vision: string;
   objectives: string;
 };
 
-export default function AboutForm({ mission, vision, objectives }: Props) {
+export default function AboutForm({ intro, mission, vision, objectives }: Props) {
   const supabase = createClient();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -23,6 +24,7 @@ export default function AboutForm({ mission, vision, objectives }: Props) {
     const form = new FormData(e.currentTarget);
 
     const rows = [
+      { key: "about_intro", value: String(form.get("intro") ?? "") },
       { key: "about_mission", value: String(form.get("mission") ?? "") },
       { key: "about_vision", value: String(form.get("vision") ?? "") },
       { key: "about_objectives", value: String(form.get("objectives") ?? "") },
@@ -39,6 +41,22 @@ export default function AboutForm({ mission, vision, objectives }: Props) {
 
   return (
     <form onSubmit={handleSubmit} className="mt-6 max-w-2xl space-y-6">
+      <div>
+        <label className="text-sm text-ink/70" htmlFor="intro">
+          Introduction
+        </label>
+        <p className="mt-1 text-xs text-ink/50">
+          The opening paragraph at the top of the About page, above Mission.
+        </p>
+        <textarea
+          id="intro"
+          name="intro"
+          rows={5}
+          defaultValue={intro}
+          className="mt-1 w-full rounded-sm border border-gold/40 px-3 py-2 text-sm focus:border-burgundy focus:outline-none"
+        />
+      </div>
+
       <div>
         <label className="text-sm text-ink/70" htmlFor="mission">
           Mission
