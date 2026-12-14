@@ -132,7 +132,7 @@ export default async function ArticlePage({
       </Reveal>
 
       {article.featured_image_url && (
-        <Reveal className="relative mt-8 aspect-video w-full overflow-hidden rounded-sm border border-gold/30 bg-ivory-deep">
+        <Reveal className="relative mt-8 aspect-video w-full overflow-hidden rounded-2xl border border-gold/30 bg-ivory-deep">
           <Image
             src={article.featured_image_url}
             alt={article.title}
