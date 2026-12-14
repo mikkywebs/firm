@@ -173,7 +173,7 @@ export default async function Home() {
                 <h2 className="font-display text-2xl text-ink">Latest from the Blog</h2>
                 <div className="gold-rule mt-4" />
                 <p className="mt-6 text-sm text-ink/60">
-                  <Link href="/news" className="text-burgundy hover:text-plum">
+                  <Link href="/blog" className="text-burgundy hover:text-plum">
                     Read the latest from FIRM →
                   </Link>
                 </p>

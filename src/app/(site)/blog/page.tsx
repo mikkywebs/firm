@@ -76,7 +76,7 @@ export default async function NewsPage() {
               {featured && (
                 <Reveal>
                   <Link
-                    href={`/news/${featured.slug}`}
+                    href={`/blog/${featured.slug}`}
                     className="group mb-12 grid gap-6 overflow-hidden rounded-2xl border border-gold/30 bg-white sm:grid-cols-2"
                   >
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-ivory-deep sm:aspect-auto">

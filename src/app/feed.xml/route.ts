@@ -16,7 +16,7 @@ export async function GET(request: Request) {
 
   const items = articles
     .map((article) => {
-      const url = `${siteUrl}/news/${article.slug}`;
+      const url = `${siteUrl}/blog/${article.slug}`;
       const pubDate = article.published_at
         ? new Date(article.published_at).toUTCString()
         : new Date().toUTCString();
@@ -35,7 +35,7 @@ export async function GET(request: Request) {
 <rss version="2.0">
   <channel>
     <title>${escapeXml(org.fullName)} — Blog</title>
-    <link>${siteUrl}/news</link>
+    <link>${siteUrl}/blog</link>
     <description>${escapeXml(org.description)}</description>
 ${items}
   </channel>

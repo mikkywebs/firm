@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    // The Blog used to live at /news. Any link already shared or indexed
+    // under /news (including individual posts) keeps working and forwards
+    // its SEO value to the new /blog address instead of breaking.
+    return [
+      { source: "/news", destination: "/blog", permanent: true },
+      { source: "/news/:slug", destination: "/blog/:slug", permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       {

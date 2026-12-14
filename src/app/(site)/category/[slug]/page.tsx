@@ -60,7 +60,7 @@ export default async function CategoryPage({
             <p className="text-center text-sm text-ink/60">
               No articles have been published in this category yet. Check back soon, or
               browse{" "}
-              <Link href="/news" className="text-burgundy hover:text-plum">
+              <Link href="/blog" className="text-burgundy hover:text-plum">
                 all Blog posts
               </Link>
               .
@@ -77,7 +77,7 @@ export default async function CategoryPage({
         </div>
 
         <div className="mt-12 text-center">
-          <Link href="/news" className="text-sm text-burgundy hover:text-plum">
+          <Link href="/blog" className="text-sm text-burgundy hover:text-plum">
             ← All Blog posts
           </Link>
         </div>

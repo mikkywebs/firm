@@ -11,7 +11,7 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
 
   return (
     <Link
-      href={`/news/${article.slug}`}
+      href={`/blog/${article.slug}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-gold/30 bg-white transition hover:border-gold hover:shadow-md"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-ivory-deep">

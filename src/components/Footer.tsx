@@ -3,7 +3,7 @@ import Logo from "./Logo";
 import { org, corporateInfo, type NavItem } from "@/lib/content";
 
 export default function Footer({ nav }: { nav: NavItem[] }) {
-  const hasNews = nav.some((item) => item.href === "/news");
+  const hasNews = nav.some((item) => item.href === "/blog");
 
   return (
     <footer className="border-t border-gold/30 bg-plum-deep text-ivory-deep">

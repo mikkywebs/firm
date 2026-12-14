@@ -87,7 +87,7 @@ export default async function AdminNewsPage() {
             </Link>
             <div className="flex flex-none items-center gap-4">
               <Link
-                href={`/news/${a.slug}?preview=1`}
+                href={`/blog/${a.slug}?preview=1`}
                 target="_blank"
                 rel="noopener"
                 className="text-xs text-burgundy hover:text-plum"

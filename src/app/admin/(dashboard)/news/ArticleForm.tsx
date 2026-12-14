@@ -126,7 +126,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
     <form onSubmit={handleSubmit} className="max-w-2xl space-y-5">
       {article && (
         <Link
-          href={`/news/${article.slug}?preview=1`}
+          href={`/blog/${article.slug}?preview=1`}
           target="_blank"
           rel="noopener"
           className="inline-block text-sm text-burgundy hover:text-plum"

@@ -86,7 +86,7 @@ export default async function ArticlePage({
       )}
 
       <div className="flex items-center justify-between gap-4">
-        <Link href="/news" className="text-sm text-burgundy hover:text-plum">
+        <Link href="/blog" className="text-sm text-burgundy hover:text-plum">
           ← Back to Blog
         </Link>
         {isAdmin && <EditLink href={`/admin/news/${article.id}`} />}
@@ -132,7 +132,7 @@ export default async function ArticlePage({
               .filter(Boolean)
               .join(" · ")}
           </p>
-          <SocialShareButtons title={article.title} path={`/news/${article.slug}`} />
+          <SocialShareButtons title={article.title} path={`/blog/${article.slug}`} />
         </div>
       </Reveal>
 
@@ -171,7 +171,7 @@ export default async function ArticlePage({
 
       <div className="mt-10 flex items-center justify-between border-t border-gold/20 pt-6">
         <span className="text-sm text-ink/60">Share this article</span>
-        <SocialShareButtons title={article.title} path={`/news/${article.slug}`} />
+        <SocialShareButtons title={article.title} path={`/blog/${article.slug}`} />
       </div>
 
       <RelatedArticles articles={related} />

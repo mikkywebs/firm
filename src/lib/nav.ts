@@ -10,7 +10,7 @@ export async function getNav(): Promise<NavItem[]> {
   const visibility = await getSectionVisibility();
 
   return allNav.filter((item) => {
-    if (item.href === "/news") return visibility.hasNews;
+    if (item.href === "/blog") return visibility.hasNews;
     if (item.href === "/events") return visibility.hasEvents;
     if (item.href === "/gallery") return visibility.hasGallery;
     return true;
