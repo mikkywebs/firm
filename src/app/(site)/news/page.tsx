@@ -9,7 +9,7 @@ import ArticleCard from "@/components/article/ArticleCard";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: `News & Blog — ${org.shortName}`,
+  title: `Blog — ${org.shortName}`,
 };
 
 export default async function NewsPage() {
@@ -29,7 +29,7 @@ export default async function NewsPage() {
   return (
     <>
       <section className="bg-plum-deep py-16 text-center text-ivory">
-        <h1 className="font-display text-3xl sm:text-4xl">News & Blog</h1>
+        <h1 className="font-display text-3xl sm:text-4xl">Blog</h1>
         <div className="gold-rule mx-auto mt-4 w-40" />
         <p className="mt-4 text-sm uppercase tracking-[0.2em] text-gold-light">
           Research, Education & Advocacy
@@ -39,7 +39,7 @@ export default async function NewsPage() {
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <Reveal>
           <p className="prose-firm mx-auto max-w-2xl text-center text-ink/70">
-            FIRM&rsquo;s News &amp; Blog brings together in-depth research,
+            FIRM&rsquo;s Blog brings together in-depth research,
             accessible explainers and policy advocacy on reparations, historical
             justice and Indigenous rights &mdash; across Nigeria-Biafra and
             beyond. Browse by category to go straight to the subject

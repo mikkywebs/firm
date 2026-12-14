@@ -18,7 +18,7 @@ export type Category = {
 };
 
 /**
- * FIRM's News & Blog subject categories. Short names are used across the
+ * FIRM's Blog subject categories. Short names are used across the
  * site's navigation and cards; the longer, keyword-rich names live only in
  * the SEO title/description so search phrases are still covered without
  * cluttering the institutional-facing UI.

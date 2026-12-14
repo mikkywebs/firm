@@ -124,14 +124,14 @@ export const pressLinks = [
 
 export type NavItem = { href: string; label: string };
 
-// The full navigation. "News & Blog", "Events" and "Gallery" are dropped by
+// The full navigation. "Blog", "Events" and "Gallery" are dropped by
 // getNav() (see nav.ts) when there's nothing published yet, so empty
 // sections don't show up in the menu until the admin adds content.
 export const allNav: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About FIRM" },
   { href: "/leadership", label: "Leadership" },
-  { href: "/news", label: "News & Blog" },
+  { href: "/news", label: "Blog" },
   { href: "/research", label: "Research & Publications" },
   { href: "/events", label: "Events" },
   { href: "/gallery", label: "Gallery" },

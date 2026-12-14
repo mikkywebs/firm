@@ -42,7 +42,7 @@ export default async function CategoryPage({
     <>
       <section className="bg-plum-deep py-16 text-center text-ivory">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">
-          News &amp; Blog Category
+          Blog Category
         </p>
         <h1 className="font-display mt-3 text-3xl sm:text-4xl">{category.name}</h1>
         <div className="gold-rule mx-auto mt-4 w-40" />
@@ -61,7 +61,7 @@ export default async function CategoryPage({
               No articles have been published in this category yet. Check back soon, or
               browse{" "}
               <Link href="/news" className="text-burgundy hover:text-plum">
-                all News &amp; Blog posts
+                all Blog posts
               </Link>
               .
             </p>
@@ -78,7 +78,7 @@ export default async function CategoryPage({
 
         <div className="mt-12 text-center">
           <Link href="/news" className="text-sm text-burgundy hover:text-plum">
-            ← All News &amp; Blog posts
+            ← All Blog posts
           </Link>
         </div>
       </section>

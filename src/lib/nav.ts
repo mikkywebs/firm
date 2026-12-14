@@ -2,7 +2,7 @@ import { allNav, type NavItem } from "@/lib/content";
 import { getSectionVisibility } from "@/lib/section-visibility";
 
 /**
- * The nav items to actually show: drops "News & Blog", "Events" and
+ * The nav items to actually show: drops "Blog", "Events" and
  * "Gallery" until the admin has published at least one item in each,
  * so the public site never points at an empty page.
  */

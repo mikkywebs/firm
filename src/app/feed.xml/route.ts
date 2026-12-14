@@ -34,7 +34,7 @@ export async function GET(request: Request) {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>${escapeXml(org.fullName)} — News &amp; Blog</title>
+    <title>${escapeXml(org.fullName)} — Blog</title>
     <link>${siteUrl}/news</link>
     <description>${escapeXml(org.description)}</description>
 ${items}

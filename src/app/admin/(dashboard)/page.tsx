@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const cards = [
   { href: "/admin/leadership", label: "Leadership", desc: "Manage board & member profiles, photos" },
-  { href: "/admin/news", label: "News & Blog", desc: "Coming next phase" },
+  { href: "/admin/news", label: "Blog", desc: "Coming next phase" },
   { href: "/admin/publications", label: "Publications", desc: "Coming next phase" },
   { href: "/admin/events", label: "Events", desc: "Coming next phase" },
   { href: "/admin/gallery", label: "Gallery", desc: "Coming next phase" },

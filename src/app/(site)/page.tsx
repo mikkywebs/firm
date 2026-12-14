@@ -162,7 +162,7 @@ export default async function Home() {
         </section>
       )}
 
-      {/* News & Publications — the News column only appears once an
+      {/* Blog & Publications — the Blog column only appears once an
           article is published; the Featured Book always shows since
           that's real, supplied content. */}
       <section className="bg-ivory-deep">
@@ -170,7 +170,7 @@ export default async function Home() {
           <div className={hasNews ? "grid gap-12 sm:grid-cols-2" : "mx-auto max-w-md"}>
             {hasNews && (
               <div>
-                <h2 className="font-display text-2xl text-ink">Latest News & Publications</h2>
+                <h2 className="font-display text-2xl text-ink">Latest from the Blog</h2>
                 <div className="gold-rule mt-4" />
                 <p className="mt-6 text-sm text-ink/60">
                   <Link href="/news" className="text-burgundy hover:text-plum">

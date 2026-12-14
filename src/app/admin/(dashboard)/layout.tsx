@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 const sections = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/leadership", label: "Leadership" },
-  { href: "/admin/news", label: "News & Blog" },
+  { href: "/admin/news", label: "Blog" },
   { href: "/admin/publications", label: "Publications" },
   { href: "/admin/events", label: "Events" },
   { href: "/admin/gallery", label: "Gallery" },

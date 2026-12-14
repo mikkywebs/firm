@@ -46,7 +46,7 @@ export default async function AdminNewsPage() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h1 className="font-display text-2xl text-ink">News & Blog</h1>
+        <h1 className="font-display text-2xl text-ink">Blog</h1>
         <Link
           href="/admin/news/new"
           className="rounded-sm bg-burgundy px-4 py-2 text-sm text-ivory hover:bg-burgundy-deep"

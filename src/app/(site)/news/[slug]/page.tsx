@@ -84,7 +84,7 @@ export default async function ArticlePage({
       )}
 
       <Link href="/news" className="text-sm text-burgundy hover:text-plum">
-        ← Back to News & Blog
+        ← Back to Blog
       </Link>
 
       <Reveal className="mt-6">
