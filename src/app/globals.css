@@ -215,3 +215,43 @@ body {
     display: none;
   }
 }
+
+/* Homepage leadership strip — continuous auto-scroll, see page.tsx. The
+   track's content is rendered twice; translating by -50% loops seamlessly
+   from the first copy into the second. */
+.leadership-marquee {
+  scrollbar-width: none;
+}
+
+.leadership-marquee::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes leadership-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.leadership-marquee-track {
+  animation-name: leadership-marquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.leadership-marquee-track:hover,
+.leadership-marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leadership-marquee-track {
+    animation: none;
+  }
+  .leadership-marquee-track a[aria-hidden="true"] {
+    display: none;
+  }
+}

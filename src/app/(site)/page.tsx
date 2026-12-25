@@ -144,46 +144,61 @@ export default async function Home() {
         </section>
       )}
 
-      {/* Leadership highlights — hidden entirely until at least one member has a photo */}
+      {/* Leadership — hidden entirely until at least one member has a photo.
+          Every photographed member appears (not just a handful), in a
+          continuously auto-scrolling strip so all of them are seen without
+          clicking through; hovering (or tab-focusing) pauses the scroll,
+          and each photo links to that member's own profile page. The list
+          is duplicated once to make the loop seamless — the duplicate is
+          hidden from screen readers and keyboard focus so each member is
+          only ever announced/tabbed to once. */}
       {members.length > 0 && (
-        <section className="bg-yellow-50">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <section className="bg-yellow-50 overflow-hidden">
+          <div className="mx-auto max-w-6xl px-4 pt-20 sm:px-6">
             <Reveal>
               <div className="flex items-end justify-between">
-                <h2 className="font-display text-2xl text-ink">Leadership Highlights</h2>
+                <h2 className="font-display text-2xl text-ink">Leadership & Members</h2>
                 <Link href="/leadership" className="text-sm text-burgundy hover:text-plum">
                   View all →
                 </Link>
               </div>
               <div className="gold-rule mt-4" />
             </Reveal>
-            <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {members.slice(0, 4).map((member, i) => (
-                <Reveal key={member.slug} delay={i * 0.08}>
-                <Link
-                  href={`/leadership/${member.slug}`}
-                  className="group block"
-                >
-                  <div className="aspect-square w-full overflow-hidden rounded-sm border border-gold/30 bg-ivory-deep flex items-center justify-center transition group-hover:border-gold">
-                    {member.photo_url ? (
-                      <Image
-                        src={member.photo_url}
-                        alt={member.name}
-                        width={300}
-                        height={300}
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
-                      <span className="font-display text-3xl text-plum/30">
-                        {initials(member.name)}
-                      </span>
-                    )}
-                  </div>
-                  <p className="font-display mt-3 text-sm text-ink">{member.name}</p>
-                  <p className="text-xs text-burgundy">{member.position}</p>
-                </Link>
-                </Reveal>
-              ))}
+          </div>
+          <div className="leadership-marquee mt-10 overflow-x-auto py-10">
+            <div
+              className="leadership-marquee-track flex w-max gap-8 px-4 sm:px-6"
+              style={{ animationDuration: `${Math.max(members.length * 4, 24)}s` }}
+            >
+              {[false, true].map((duplicate) =>
+                members.map((member) => (
+                  <Link
+                    key={duplicate ? `${member.slug}-dup` : member.slug}
+                    href={`/leadership/${member.slug}`}
+                    aria-hidden={duplicate || undefined}
+                    tabIndex={duplicate ? -1 : undefined}
+                    className="group block w-36 flex-shrink-0 text-center sm:w-44"
+                  >
+                    <div className="aspect-square w-full overflow-hidden rounded-sm border border-gold/30 bg-ivory-deep flex items-center justify-center transition group-hover:border-gold group-hover:shadow-md">
+                      {member.photo_url ? (
+                        <Image
+                          src={member.photo_url}
+                          alt={member.name}
+                          width={300}
+                          height={300}
+                          className="h-full w-full object-cover transition group-hover:scale-105"
+                        />
+                      ) : (
+                        <span className="font-display text-3xl text-plum/30">
+                          {initials(member.name)}
+                        </span>
+                      )}
+                    </div>
+                    <p className="font-display mt-3 text-sm text-ink">{member.name}</p>
+                    <p className="text-xs text-burgundy">{member.position}</p>
+                  </Link>
+                )),
+              )}
             </div>
           </div>
         </section>
