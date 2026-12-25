@@ -24,6 +24,19 @@ function slugify(name: string) {
     .replace(/(^-|-$)/g, "");
 }
 
+const PHOTO_BUCKET = "leadership-photos";
+
+/** Extracts the storage path (e.g. "1735100000000.jpg") from a leadership
+ * photo's public URL, so a previous photo can be removed from the bucket
+ * by its own path rather than just dropped from the record. */
+function leadershipPhotoPath(url: string): string | null {
+  if (!url) return null;
+  const marker = `/${PHOTO_BUCKET}/`;
+  const i = url.indexOf(marker);
+  if (i === -1) return null;
+  return url.slice(i + marker.length);
+}
+
 export default function MemberForm({ member }: { member?: Member }) {
   const router = useRouter();
   const supabase = createClient();
@@ -31,11 +44,13 @@ export default function MemberForm({ member }: { member?: Member }) {
   const [error, setError] = useState<string | null>(null);
   const [photoUrl, setPhotoUrl] = useState(member?.photo_url ?? "");
   const [uploading, setUploading] = useState(false);
+  const [removingPhoto, setRemovingPhoto] = useState(false);
   const [photoNotice, setPhotoNotice] = useState<string | null>(null);
 
   async function handlePhotoChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
+    const previousUrl = photoUrl;
     setUploading(true);
     setError(null);
     setPhotoNotice(null);
@@ -44,23 +59,70 @@ export default function MemberForm({ member }: { member?: Member }) {
       const { blob, upscaled } = await prepareLeadershipPhoto(file);
       const path = `${Date.now()}.jpg`;
       const { error: uploadError } = await supabase.storage
-        .from("leadership-photos")
+        .from(PHOTO_BUCKET)
         .upload(path, blob, { upsert: true, contentType: "image/jpeg" });
       if (uploadError) {
         setError(`Photo upload failed: ${uploadError.message}`);
         return;
       }
-      const { data } = supabase.storage.from("leadership-photos").getPublicUrl(path);
+      const { data } = supabase.storage.from(PHOTO_BUCKET).getPublicUrl(path);
       setPhotoUrl(data.publicUrl);
       if (upscaled) {
         setPhotoNotice(
           `That photo was smaller than ${LEADERSHIP_PHOTO_SIZE}×${LEADERSHIP_PHOTO_SIZE}px, so it was enlarged slightly and may look a little soft. It was still saved — a higher-resolution photo will look sharper.`,
         );
       }
+      // The old photo is being replaced, so permanently remove it from
+      // storage instead of leaving it as an orphaned file.
+      const previousPath = leadershipPhotoPath(previousUrl);
+      if (previousPath) {
+        await supabase.storage.from(PHOTO_BUCKET).remove([previousPath]);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Photo upload failed.");
     } finally {
       setUploading(false);
+    }
+  }
+
+  async function handleRemovePhoto() {
+    if (!photoUrl) return;
+    if (!confirm("Permanently delete this photo? This can't be undone.")) return;
+    setRemovingPhoto(true);
+    setError(null);
+    setPhotoNotice(null);
+
+    try {
+      const path = leadershipPhotoPath(photoUrl);
+      if (path) {
+        const { error: removeError } = await supabase.storage
+          .from(PHOTO_BUCKET)
+          .remove([path]);
+        if (removeError) {
+          setError(`Couldn't delete photo: ${removeError.message}`);
+          return;
+        }
+      }
+      // If this member already exists on the site, clear the record right
+      // away so the deletion is permanent and doesn't depend on Save being
+      // clicked afterwards. A brand-new, not-yet-saved member has no row
+      // to update yet.
+      if (member) {
+        const { error: updateError } = await supabase
+          .from("leadership")
+          .update({ photo_url: null })
+          .eq("id", member.id);
+        if (updateError) {
+          setError(
+            `The photo was deleted, but the record couldn't be updated: ${updateError.message}`,
+          );
+          return;
+        }
+        router.refresh();
+      }
+      setPhotoUrl("");
+    } finally {
+      setRemovingPhoto(false);
     }
   }
 
@@ -121,14 +183,25 @@ export default function MemberForm({ member }: { member?: Member }) {
             type="file"
             accept="image/*"
             onChange={handlePhotoChange}
-            disabled={uploading}
+            disabled={uploading || removingPhoto}
             className="mt-1 text-sm"
           />
           <p className="mt-1 max-w-xs text-xs text-ink/50">
             Any size works — it&rsquo;s automatically centre-cropped to a
             square and resized to {LEADERSHIP_PHOTO_SIZE}×{LEADERSHIP_PHOTO_SIZE}px,
-            so every member photo comes out the same size.
+            so every member photo comes out the same size. Uploading a new
+            photo permanently deletes the one it replaces.
           </p>
+          {photoUrl && (
+            <button
+              type="button"
+              onClick={handleRemovePhoto}
+              disabled={uploading || removingPhoto}
+              className="mt-1 text-xs text-red-700 hover:underline disabled:opacity-60"
+            >
+              {removingPhoto ? "Deleting…" : "Remove photo"}
+            </button>
+          )}
           {uploading && <p className="text-xs text-ink/50">Preparing and uploading…</p>}
           {photoNotice && (
             <p className="mt-1 max-w-xs text-xs italic text-burgundy">{photoNotice}</p>
