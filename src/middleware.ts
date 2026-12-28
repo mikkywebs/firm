@@ -50,7 +50,7 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
-  ],
+  // Only admin pages need the login check and session refresh. Public pages
+  // don't read the session, so running this on them was wasted work per visit.
+  matcher: ["/admin", "/admin/:path*"],
 };
